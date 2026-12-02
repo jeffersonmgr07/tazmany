@@ -35,7 +35,7 @@ const scripts = [...frontendSource.matchAll(/<script>([\s\S]*?)<\/script>/g)].ma
 for (const [index, code] of scripts.entries()) new vm.Script(code, { filename: `preview-script-${index + 1}.js` });
 
 const styles = fs.readFileSync(path.join(root, 'src', 'styles.html'), 'utf8');
-for (const token of ['--yellow:#F2B705', '--amber:#D77800', '--navy:#182635', '--cream:#FFF7D6']) {
+for (const token of ['--yellow:#DCFF27', '--amber:#A8C600', '--navy:#000000', '--cream:#F5FFD0']) {
   if (!styles.includes(token)) throw new Error(`Missing approved theme token: ${token}`);
 }
 if (!styles.includes('--logo-navy:#0A264E') || !styles.includes(':root{--logo-coral:#F2A000}')) {

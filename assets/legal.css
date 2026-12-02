@@ -1,13 +1,13 @@
 :root {
-  --navy: #182635;
-  --navy-deep: #0a264e;
-  --yellow: #f2b705;
-  --amber: #d77800;
-  --cream: #fff7d6;
-  --paper: #fffdf7;
-  --ink: #25313d;
-  --muted: #66717d;
-  --line: #e6e1d5;
+  --navy: #000000;
+  --navy-deep: #000000;
+  --yellow: #DCFF27;
+  --amber: #465400;
+  --cream: #F5FFD0;
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --muted: #555555;
+  --line: #E3E3E3;
   --white: #ffffff;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
@@ -16,7 +16,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: linear-gradient(180deg, #fffaf0 0, var(--paper) 320px); line-height: 1.68; }
+body { margin: 0; background: linear-gradient(180deg, #F5FFD0 0, var(--paper) 320px); line-height: 1.68; }
 a { color: var(--navy-deep); }
 a:hover { color: var(--amber); }
 
@@ -24,7 +24,7 @@ a:hover { color: var(--amber); }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 253, 247, .94);
+  background: var(--yellow);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
@@ -46,8 +46,8 @@ a:hover { color: var(--amber); }
   padding: 72px 18px 44px;
   text-align: center;
   background:
-    radial-gradient(circle at 15% 10%, rgba(242, 183, 5, .24), transparent 29%),
-    radial-gradient(circle at 85% 35%, rgba(10, 38, 78, .10), transparent 30%);
+    radial-gradient(circle at 15% 10%, rgba(220,255,39, .24), transparent 29%),
+    radial-gradient(circle at 85% 35%, rgba(0,0,0, .10), transparent 30%);
 }
 
 .legal-eyebrow {
@@ -78,7 +78,7 @@ a:hover { color: var(--amber); }
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 22px;
-  box-shadow: 0 14px 36px rgba(24, 38, 53, .07);
+  box-shadow: 0 14px 36px rgba(0,0,0, .07);
 }
 
 .legal-index { position: sticky; top: 98px; padding: 22px; }
@@ -101,7 +101,7 @@ a:hover { color: var(--amber); }
   padding: 18px;
   border-left: 4px solid var(--yellow);
   border-radius: 12px;
-  background: #fffaf0;
+  background: #F5FFD0;
 }
 
 .contact-box strong { display: block; color: var(--navy); }
