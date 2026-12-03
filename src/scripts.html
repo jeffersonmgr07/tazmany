@@ -224,7 +224,7 @@
     box.innerHTML=((state.publicData||fallback).cities||[]).filter(c=>c.countryCode===country&&c.id!==primary).map(c=>`<label class="preferred-city"><input type="checkbox" name="preferredCity" value="${escapeHtml(c.id)}" ${selected.has(c.id)?'checked':''}> <span>${escapeHtml(c.name)}</span></label>`).join('')||'<small>No hay más ciudades disponibles por ahora.</small>';
   }
   async function syncAccountCities(){
-    if(!state.auth||isStaticPreview())return;
+    if(!state.auth||state.auth.needsProfile||isStaticPreview())return;
     try{const pref=await callServerStrict('apiGetCityPreferences',[sessionToken()]);const cities=state.publicData?.cities||fallback.cities;const city=cities.find(c=>c.id===pref.primaryCityId);if(city){state.location={countryCode:city.countryCode,cityId:city.id,cityIds:pref.cityIds};localStorage.setItem('tazmany_location',JSON.stringify(state.location));syncLocationLabels();renderOffers();}}catch(error){}
   }
   async function saveLocationSelection(event){
