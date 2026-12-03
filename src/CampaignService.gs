@@ -13,16 +13,19 @@ function getPublicBootstrap_(cityId) {
   var cities = repository.list('CITIES');
   var merchantById = indexById_(merchants);
   var categoryById = indexById_(categories);
+  var cityById = indexById_(cities);
+  var countryByCode = countries.reduce(function(m,c){m[c.iso_code]=c;return m;},{});
   var offers = campaigns
     .filter(function (campaign) {
-      return TAZMANY_CONFIG.CAMPAIGN_PUBLIC_STATES.indexOf(String(campaign.status)) >= 0 &&
+      var merchant = merchantById[campaign.merchant_id];
+      return merchant && merchant.status === 'ACTIVE' && ['APROBADO','ACTIVO'].indexOf(String(merchant.onboarding_status)) >= 0 && TAZMANY_CONFIG.CAMPAIGN_PUBLIC_STATES.indexOf(String(campaign.status)) >= 0 && (!campaign.sales_end_at || new Date(campaign.sales_end_at).getTime() > Date.now()) &&
         (!selectedCityId || String(campaign.city_id) === selectedCityId);
     })
-    .map(function (campaign) { return mapCampaignForPublic_(campaign, merchantById[campaign.merchant_id], categoryById[campaign.category_id]); })
+    .map(function (campaign) { var city=cityById[campaign.city_id]||{}; var country=countryByCode[city.country_code]||{}; var offer=mapCampaignForPublic_(campaign, merchantById[campaign.merchant_id], categoryById[campaign.category_id]); offer.cityName=city.name||'';offer.countryCode=city.country_code||'PE';offer.currency=campaign.currency||country.currency||'PEN';return offer; })
     .sort(function (a, b) { return b.soldCount - a.soldCount; });
   var result = {
     config: getAppConfig_(),
-    countries: countries.filter(function (country) { return country.status === 'ACTIVE'; }).sort(function (a, b) { return Number(a.sort_order) - Number(b.sort_order); }).map(function (country) { return { id: country.id, code: country.iso_code, name: country.name, currency: country.currency }; }),
+    countries: countries.filter(function (country) { return country.status === 'ACTIVE'; }).sort(function (a, b) { return Number(a.sort_order) - Number(b.sort_order); }).map(function (country) { return { id: country.id, code: country.iso_code, name: country.name, currency: country.currency, locale: country.locale || 'es-PE', currencyMinorUnits: country.currency_minor_units === '' || country.currency_minor_units == null ? 2 : Number(country.currency_minor_units) }; }),
     cities: cities.filter(function (city) { return city.status === 'ACTIVE'; }).sort(function (a, b) { return Number(a.sort_order) - Number(b.sort_order); }).map(function (city) { return { id: city.id, name: city.name, countryCode: city.country_code, department: city.department, latitude: Number(city.latitude), longitude: Number(city.longitude) }; }),
     selectedCityId: selectedCityId,
     clubPlan: getPublicClubPlan_(),
@@ -48,9 +51,12 @@ function getOfferDetails_(campaignId) {
     throw error;
   }
   var merchant = repository.list('MERCHANTS').find(function (item) { return item.id === campaign.merchant_id; });
+  if (!merchant || merchant.status !== 'ACTIVE' || ['APROBADO','ACTIVO'].indexOf(String(merchant.onboarding_status)) < 0 || (campaign.sales_end_at && new Date(campaign.sales_end_at).getTime() <= Date.now())) throw createPublicError_('NOT_FOUND','La oferta ya no está disponible.');
   var category = repository.list('CATEGORIES').find(function (item) { return item.id === campaign.category_id; });
   var branches = repository.list('BRANCHES').filter(function (item) { return item.merchant_id === campaign.merchant_id && item.status === 'ACTIVE'; });
   var offer = mapCampaignForPublic_(campaign, merchant, category);
+  var market=currencyForCity_(repository,campaign.city_id || TAZMANY_CONFIG.DEFAULT_CITY_ID);
+  offer.cityName=market.cityName;offer.countryCode=market.countryCode;offer.currency=campaign.currency||market.currency;
   offer.description = String(campaign.description || '');
   offer.includes = parseJsonSafe_(campaign.includes_json, []);
   offer.excludes = parseJsonSafe_(campaign.excludes_json, []);
@@ -84,7 +90,9 @@ function mapCampaignForPublic_(campaign, merchant, category) {
     publicCashbackPercent: Number(campaign.cashback_basis_points || TAZMANY_CONFIG.PUBLIC_CASHBACK_BASIS_POINTS) / 100,
     clubCashbackPercent: Number(campaign.club_cashback_basis_points || TAZMANY_CONFIG.CLUB_CASHBACK_BASIS_POINTS) / 100,
     cashbackPercent: Number(campaign.cashback_basis_points || TAZMANY_CONFIG.PUBLIC_CASHBACK_BASIS_POINTS) / 100,
-    districtLabel: String(campaign.district_label || 'Lima'),
+    cityId: String(campaign.city_id || TAZMANY_CONFIG.DEFAULT_CITY_ID),
+    currency: String(campaign.currency || TAZMANY_CONFIG.CURRENCY),
+    districtLabel: String(campaign.district_label || ''),
     tags: parseJsonSafe_(campaign.tags_json, []),
     rating: Number(campaign.rating || (merchant && merchant.rating) || 0),
     reviewCount: Number(campaign.review_count || 0),

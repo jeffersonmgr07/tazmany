@@ -10,7 +10,8 @@ function getCustomerDashboardForUser_(customerId) {
   var coupons = repository.list('COUPONS').filter(function (item) { return item.customer_user_id === customerId; });
   var campaigns = indexById_(repository.list('CAMPAIGNS'));
   var merchants = indexById_(repository.list('MERCHANTS'));
-  var cashback = repository.list('CASHBACK_LEDGER').filter(function (item) { return item.customer_user_id === customerId && item.status === 'AVAILABLE'; });
+  var now=Date.now();
+  var cashback = repository.list('CASHBACK_LEDGER').filter(function (item) { return item.customer_user_id === customerId && item.status === 'AVAILABLE' && (!item.currency||item.currency==='PEN') && (!item.available_at||new Date(item.available_at).getTime()<=now) && (!item.expires_at||new Date(item.expires_at).getTime()>now); });
   var result = {
     demo: false,
     profile: {
@@ -20,8 +21,11 @@ function getCustomerDashboardForUser_(customerId) {
       memberSince: formatMemberSince_(user.created_at)
     },
     summary: {
-      availableCoupons: coupons.filter(function (coupon) { return coupon.status === 'AVAILABLE'; }).length,
-      totalOrders: orders.length,
+      availableCoupons: coupons.filter(function (coupon) { return effectiveCouponStatus_(coupon,now) === 'AVAILABLE'; }).length,
+      redeemedCoupons: coupons.filter(function(c){return effectiveCouponStatus_(c,now)==='REDEEMED';}).length,
+      expiredCoupons: coupons.filter(function(c){return effectiveCouponStatus_(c,now)==='EXPIRED';}).length,
+      expiringCoupons: coupons.filter(function(c){return effectiveCouponStatus_(c,now)==='AVAILABLE'&&c.expires_at&&new Date(c.expires_at).getTime()<=now+7*86400000;}).length,
+      totalOrders: orders.filter(function(o){return o.status==='PAID'&&o.payment_status==='APPROVED';}).length,
       cashbackCents: cashback.reduce(function (sum, item) { return sum + Number(item.amount_cents || 0); }, 0),
       favorites: 0
     },
@@ -30,7 +34,7 @@ function getCustomerDashboardForUser_(customerId) {
       var merchant = merchants[coupon.merchant_id] || {};
       return {
         id: coupon.id, code: coupon.public_code, title: campaign.title || 'Cupón Tazmany', merchantName: merchant.trade_name || '',
-        imageUrl: campaign.image_url || '', expiresAt: toIsoString_(coupon.expires_at), status: coupon.status
+        imageUrl: campaign.image_url || '', expiresAt: toIsoString_(coupon.expires_at), status: effectiveCouponStatus_(coupon,now)
       };
     }),
     activity: cashback.slice(0, 5).map(function (item) {

@@ -58,6 +58,7 @@ function getMerchantWorkspaceForContext_(context) {
 
 function saveMerchantOnboarding_(context, payload) {
   var repository = getDataRepository_();
+  if (!(context.user.email_verified === true || String(context.user.email_verified) === 'true')) throw createPublicError_('EMAIL_NOT_VERIFIED','Verifica tu correo antes de registrar un comercio.');
   var membership = getMerchantMembershipForUser_(context.user.id);
   var existing = membership ? repository.findById('MERCHANTS', membership.merchant_id) : null;
   if (existing && ['PENDIENTE_VERIFICACION', 'APROBADO', 'ACTIVO', 'SUSPENDIDO', 'DADO_DE_BAJA'].indexOf(String(existing.onboarding_status)) >= 0) {
@@ -146,7 +147,11 @@ function normalizeMerchantOnboardingPayload_(payload, strict) {
   var commercialPhone = payload.commercialPhone ? normalizePeruPhone_(payload.commercialPhone) : '';
   var websiteUrl = payload.websiteUrl ? validateHttpsUrl_(payload.websiteUrl, 'página web', true) : '';
   var socialUrls = (Array.isArray(payload.socialUrls) ? payload.socialUrls : []).filter(Boolean).slice(0, 4).map(function (url) { return validateHttpsUrl_(url, 'red social', false); });
+  var repo = getDataRepository_();
+  var market = currencyForCity_(repo,cityId);
+  if(market.countryCode !== 'PE') throw createPublicError_('MARKET_NOT_ENABLED','El registro comercial está habilitado en Perú.');
   var branches = normalizeOnboardingBranches_(payload.branches || [], businessMode, strict);
+  if(branches.length && !branches.some(function(b){return b.cityId===cityId;})) throw createPublicError_('INVALID_BRANCH_CITY','La primera sede debe estar en la ciudad del comercio.');
   var bankAccount = normalizeOnboardingBankAccount_(payload.bankAccount || {}, strict);
   if (strict) {
     if (!legalName || !ruc || !representativeName || !representativeDocument || !categoryId || !commercialEmail || !commercialPhone) {
@@ -173,7 +178,7 @@ function normalizeOnboardingBranches_(branches, businessMode, strict) {
     if (!name || !address || !districtId) throw createPublicError_('INCOMPLETE_BRANCH', 'Cada sucursal necesita nombre, distrito y dirección.');
     return {
       id: branch.id ? assertSafeId_(branch.id, 'branchId') : Utilities.getUuid(),
-      name: name, cityId: TAZMANY_CONFIG.DEFAULT_CITY_ID, districtId: districtId, address: address,
+      name: name, cityId: resolveDistrictCity_(districtId), districtId: districtId, address: address,
       latitude: Number.isFinite(Number(branch.latitude)) ? Number(branch.latitude) : '',
       longitude: Number.isFinite(Number(branch.longitude)) ? Number(branch.longitude) : '',
       phone: branch.phone ? normalizePeruPhone_(branch.phone) : '', businessMode: businessMode,
@@ -219,6 +224,7 @@ function saveOnboardingBranches_(repository, merchantId, branches, now) {
   var existing = repository.list('BRANCHES').filter(function (item) { return item.merchant_id === merchantId; });
   var existingById = indexById_(existing);
   var records = branches.map(function (branch) {
+    var found=repository.findById('BRANCHES',branch.id);if(found && found.merchant_id!==merchantId)throw createPublicError_('FORBIDDEN','La sede no pertenece al comercio.');
     var previous = existingById[branch.id] || {};
     return Object.assign({}, previous, {
       id: branch.id, merchant_id: merchantId, name: branch.name, city_id: branch.cityId, district_id: branch.districtId,

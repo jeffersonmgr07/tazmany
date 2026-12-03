@@ -26,7 +26,7 @@ function validateCustomerProfilePayload_(payload) {
   var cityIds = Array.isArray(payload.cityIds) ? payload.cityIds : [primaryCityId];
   cityIds = cityIds.map(function (cityId) { return assertSafeId_(cityId, 'cityId'); });
   if (cityIds.indexOf(primaryCityId) < 0) cityIds.unshift(primaryCityId);
-  cityIds = cityIds.filter(function (cityId, index, list) { return list.indexOf(cityId) === index; }).slice(0, 8);
+  cityIds = cityIds.filter(function (cityId, index, list) { return list.indexOf(cityId) === index; }).slice(0, 30);
   if (payload.acceptTerms !== true || payload.acceptPrivacy !== true) throw createPublicError_('LEGAL_ACCEPTANCE_REQUIRED', 'Debes aceptar los términos y la política de privacidad.');
   var properties = PropertiesService.getScriptProperties();
   var termsVersion = properties.getProperty(TAZMANY_CONFIG.SCRIPT_PROPERTIES.TERMS_VERSION) || '2026-08-27';
