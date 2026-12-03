@@ -328,3 +328,76 @@
   }
   @media(max-width:360px){.brand-logo-image{width:132px;max-width:132px}.header-main{gap:6px}.header-actions{gap:3px}#offerGrid.expanded-offers{grid-template-columns:1fr}.location-dialog h2{font-size:21px}}
 </style>
+<style>
+  /* Escala visual del marketplace: iconos legibles, tarjetas 16:9 y tres columnas. */
+  .header-main .icon:not(.icon-xs):not(.icon-sm){width:24px;height:24px}
+  .header-main .icon-sm{width:18px;height:18px}
+  .header-main .icon-button,.category-next{width:42px;height:42px;border-radius:50%}
+  .header-main .search-submit .icon,.mobile-search .search-submit .icon{width:21px;height:21px}
+  .category-rail .category-chip .chip-glyph .category-icon{width:28px;height:28px;stroke-width:2.15}
+  .category-next .icon{width:23px;height:23px}
+  #offerGrid .favorite-button{width:38px;height:38px;top:9px;right:9px}
+  #offerGrid .favorite-button .icon{width:24px;height:24px}
+  #offerGrid .offer-image-button{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;overflow:hidden}
+  #offerGrid .offer-image{width:100%;height:100%;object-fit:cover}
+  #offerGrid .offer-location .icon{width:16px;height:16px}
+  @media(min-width:801px){
+    .header-main.container,.category-strip .category-nav-inner,#offersSection{width:min(1200px,calc(100% - 40px));max-width:1200px}
+    .header-main{height:74px;gap:20px}
+    .category-strip{height:56px}
+    .category-rail{gap:12px}
+    .category-rail .category-chip{height:50px;gap:8px;padding:0 9px;font-size:14px;font-weight:600}
+    .category-rail .category-chip .chip-glyph{width:30px;height:30px;flex:none}
+    .category-rail .category-chip .category-name{font-size:14px}
+    .category-rail .category-chip.active .chip-glyph{background:var(--yellow)}
+    #offersSection{padding:32px 0 46px}
+    #offersSection .location-pill{width:max-content;max-width:100%;margin:0 0 20px;padding:9px 14px;font-size:14px}
+    #offersSection .section-heading{margin-bottom:20px}
+    #offersSection .section-heading h2{font-size:26px;letter-spacing:-.5px}
+    #offersSection .section-heading p{font-size:14px}
+    #offersSection .section-heading .text-button{font-size:13px}
+    #offerGrid,#offerGrid.expanded-offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;align-items:start}
+    #offerGrid:has(.service-unavailable){grid-template-columns:1fr}
+    #offerGrid .offer-card{display:block;border:0;border-radius:0;overflow:visible;background:#fff;min-width:0;box-shadow:none}
+    #offerGrid .offer-card:hover{transform:none;box-shadow:none}
+    #offerGrid .offer-card:hover .offer-image{transform:scale(1.025)}
+    #offerGrid .offer-body{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:10px 0 0;min-width:0}
+    #offerGrid .offer-merchant{order:0;font-size:14px;line-height:19px;color:var(--gray-600);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #offerGrid .offer-title{order:1;font:600 16px/21px Poppins,Inter,sans-serif;min-height:42px;max-height:42px;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    #offerGrid .offer-location{order:2;min-height:19px;margin:0;font-size:13px;line-height:19px}
+    #offerGrid .offer-location span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #offerGrid .offer-meta{order:3;min-height:19px;gap:7px;flex-wrap:nowrap}
+    #offerGrid .offer-category{font-size:10px;letter-spacing:0;min-width:0}
+    #offerGrid .offer-category-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #offerGrid .rating{font-size:13px;white-space:nowrap;flex:none}
+    #offerGrid .offer-tags{order:4;min-height:18px;margin:0;gap:4px;overflow:hidden}
+    #offerGrid .offer-tag{font-size:9px;padding:2px 5px;white-space:nowrap}
+    #offerGrid .offer-price-row{order:5;display:grid;grid-template-columns:1fr;gap:3px;border:0;padding:0;margin:2px 0 0;align-items:stretch}
+    #offerGrid .club-card-price{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;padding:5px 8px;border-radius:7px;background:var(--yellow);border-color:var(--yellow-dark)}
+    #offerGrid .club-card-label{font-size:10px;white-space:nowrap;gap:4px}
+    #offerGrid .club-card-label .icon{width:14px;height:14px}
+    #offerGrid .club-card-price .club-price-line{justify-content:space-between;gap:5px;flex-wrap:wrap}
+    #offerGrid .club-card-price .club-price{font-size:20px;line-height:25px;white-space:nowrap}
+    #offerGrid .club-cashback-pill,#offerGrid .public-cashback-pill{font-size:8px;padding:3px 5px}
+    #offerGrid .public-card-price{display:flex!important;flex-direction:row;align-items:center;gap:7px;flex-wrap:wrap;padding:0 2px}
+    #offerGrid .public-card-price>span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    #offerGrid .public-price-label,#offerGrid .normal-price{font-size:10px;margin:0}
+    #offerGrid .public-card-price .offer-price{font-size:15px;line-height:20px}
+    #offerGrid .public-cashback-pill{margin:0}
+    #offerGrid .discount-badge{font-size:12px;top:9px;left:9px;padding:4px 8px;border-radius:6px}
+    #offerGrid .skeleton-card{min-height:400px;border-radius:9px;background:var(--gray-100)}
+  }
+  @media(min-width:801px) and (max-width:1050px){
+    #offerGrid,#offerGrid.expanded-offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #offerGrid:has(.service-unavailable){grid-template-columns:1fr}
+    .category-rail .category-chip .category-name{font-size:13px}
+  }
+  @media(max-width:800px){
+    .header-main .icon-button{width:38px;height:38px}
+    .category-rail .category-chip .chip-glyph .category-icon{width:28px;height:28px}
+    #offerGrid .favorite-button{width:36px;height:36px}
+    #offerGrid .favorite-button .icon{width:23px;height:23px}
+    #offerGrid .offer-image-button{aspect-ratio:16/9;border-radius:9px}
+    #offersSection .section-heading .text-button{display:flex}
+  }
+</style>
