@@ -1,6 +1,7 @@
 <div class="app-shell" id="appShell">
   <header class="site-header" id="siteHeader">
     <div class="header-main container">
+      <button class="mobile-menu-button icon-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="profileMenu"><span class="icon" data-icon="menu"></span></button>
       <button class="brand-button" type="button" data-route="home" aria-label="Ir al inicio de Tazmany">
         <img id="brandLogo" class="brand-logo-image" alt="Tazmany" hidden>
         <span id="brandFallback" class="brand-lockup" aria-label="Tazmany">
@@ -8,19 +9,18 @@
           <span class="brand-name"><span>Tazma</span><strong>ny</strong></span>
         </span>
       </button>
+      <form class="top-search" id="topSearchForm" role="search">
+        <input id="topSearchInput" type="search" placeholder="¿Qué plan buscas hoy?" autocomplete="off" aria-label="Buscar ofertas">
+        <button class="search-submit" type="submit" aria-label="Buscar"><span class="icon" data-icon="search"></span></button>
+      </form>
       <button class="location-control desktop-location" type="button" data-open-location aria-label="Cambiar ciudad">
         <span class="icon" data-icon="pin"></span>
         <span><small>Explorando</small><strong id="selectedCityLabel">Lima</strong></span>
         <span class="icon icon-sm" data-icon="chevron"></span>
       </button>
-      <form class="top-search" id="topSearchForm" role="search">
-        <span class="icon" data-icon="search"></span>
-        <input id="topSearchInput" type="search" placeholder="¿Qué plan buscas hoy?" autocomplete="off" aria-label="Buscar ofertas">
-        <kbd>⌘ K</kbd>
-      </form>
       <nav class="header-actions" aria-label="Acciones de usuario">
-        <button class="icon-button" type="button" aria-label="Favoritos"><span class="icon" data-icon="heart"></span></button>
-        <button class="profile-switcher" id="profileSwitcher" type="button" aria-expanded="false">
+        <button class="icon-button header-favorites" type="button" data-show-favorites aria-label="Favoritos" aria-pressed="false"><span class="icon" data-icon="heart"></span></button>
+        <button class="profile-switcher" id="profileSwitcher" type="button" aria-label="Mi cuenta" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-savings" id="headerAvatar">T</span>
           <span class="profile-copy"><small id="authStateLabel">Tu cuenta</small><strong id="profileLabel">Ingresar</strong></span>
           <span class="icon icon-sm" data-icon="chevron"></span>
@@ -37,15 +37,14 @@
         <button type="button" id="logoutMenuButton" hidden><span class="menu-icon cream"><span class="icon" data-icon="close"></span></span><span><strong>Cerrar sesión</strong><small>Salir de este dispositivo</small></span></button>
       </div>
     </div>
-    <div class="category-strip" id="categoryStrip"><div class="container skeleton-line"></div></div>
+    <div class="mobile-tools container" id="mobileHeaderSearch">
+      <form class="mobile-search" id="mobileSearchForm" role="search"><input id="mobileSearchInput" type="search" placeholder="¿Qué plan buscas hoy?" aria-label="Buscar ofertas" autocomplete="off"><button class="search-submit" type="submit" aria-label="Buscar"><span class="icon" data-icon="search"></span></button></form>
+    </div>
+    <nav class="category-strip" id="categoryStrip" aria-label="Categorías de ofertas"><div class="container skeleton-line"></div></nav>
   </header>
 
   <main id="mainContent" tabindex="-1">
     <section id="homeView" class="view" data-view="home">
-      <div class="mobile-tools container">
-        <button class="location-control" type="button" data-open-location><span class="icon" data-icon="pin"></span><span><small>Explorar</small><strong data-selected-city>Lima</strong></span><span class="icon icon-sm" data-icon="chevron"></span></button>
-        <form class="mobile-search" id="mobileSearchForm"><span class="icon" data-icon="search"></span><input id="mobileSearchInput" type="search" placeholder="Buscar ofertas"></form>
-      </div>
       <section class="hero-section">
         <div class="container hero-grid">
           <div class="hero-copy">
@@ -74,8 +73,8 @@
       <section class="section container" id="offersSection">
         <div class="location-pill"><span class="icon" data-icon="pin"></span><strong>Ofertas en <span data-selected-city>Lima</span></strong><button type="button" data-open-location>Cambiar ciudad</button></div>
         <div class="section-heading">
-          <div><span class="section-kicker">Favoritas de la comunidad</span><h2>Ofertas que están volando</h2><p>Precios especiales en experiencias locales seleccionadas.</p></div>
-          <button class="text-button" type="button" data-clear-filter>Ver todas <span class="icon icon-sm" data-icon="arrow"></span></button>
+          <div><span class="section-kicker">Favoritas de la comunidad</span><h2>Ofertas destacadas</h2><p>Precios especiales en experiencias locales seleccionadas.</p></div>
+          <button class="text-button" type="button" data-show-all-offers><span id="allOffersLabel">Ver todas</span> <span class="icon icon-sm" data-icon="arrow"></span></button>
         </div>
         <div class="filter-summary" id="filterSummary" hidden><span id="filterSummaryText"></span><button type="button" data-clear-filter>Limpiar filtros</button></div>
         <div class="offer-grid" id="offerGrid" aria-live="polite">

@@ -192,6 +192,157 @@
   .club-banner .button-primary:hover,.merchant-cta .button-primary:hover,.benefit-band .button-primary:hover{background:var(--yellow-dark);color:var(--navy-deep)}
 </style>
 
+<style>
+  /* Navegación y catálogo responsive · identidad Tazmany lima/negro. */
+  .site-header{background:var(--yellow);border-top-color:var(--yellow)}
+  .header-main{height:76px;gap:18px}
+  .brand-logo-image{width:190px;max-width:190px}
+  .mobile-menu-button{display:none}
+  .top-search{height:48px;max-width:570px;margin:0;flex:1;border:1.5px solid var(--navy-deep);border-radius:999px;background:#fff;padding:4px 4px 4px 17px}
+  .top-search input,.mobile-search input{font-size:14px;font-weight:600}
+  .search-submit{border:0;flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy-deep);color:var(--yellow);display:grid;place-items:center}
+  .search-submit:hover{background:var(--charcoal)}
+  .desktop-location{min-width:0;margin-left:auto}
+  .header-actions{flex:none;margin-left:0}
+  .header-favorites[aria-pressed="true"]{background:var(--navy-deep);color:var(--yellow)}
+  .site-header .profile-switcher{border-radius:999px;padding:5px 11px 5px 5px;min-height:42px}
+  .site-header .profile-menu{top:calc(100% - 5px);z-index:60}
+  .category-strip{height:58px;padding:0;background:#fff;border-bottom:1px solid var(--gray-200);overflow:hidden}
+  .category-strip .category-nav-inner{display:flex;gap:10px;align-items:center;height:100%;width:var(--container)}
+  .category-rail{display:flex;align-items:stretch;gap:7px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain}
+  .category-rail::-webkit-scrollbar{display:none}
+  .category-chip{height:46px;flex:none;min-width:0;border-radius:0;padding:0 10px;background:transparent;color:var(--navy);border-bottom:3px solid transparent;font-size:12px;gap:6px}
+  .category-chip.active,.category-chip:hover{background:transparent;color:var(--navy);border-bottom-color:var(--yellow-dark)}
+  .category-chip .chip-glyph{width:27px;height:27px;background:transparent;border-radius:50%;color:var(--navy)}
+  .category-chip.active .chip-glyph,.category-chip:hover .chip-glyph{background:var(--yellow);color:var(--navy-deep)}
+  .category-next{flex:none;width:36px;height:36px;border-radius:50%}
+  .category-next:hover{background:var(--yellow)}
+  #offersSection{scroll-margin-top:150px}
+  /* Selector propio: el campo nativo permanece disponible para FormData y validación. */
+  select.taz-native-select{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)}
+  .taz-select{position:relative;min-width:0;width:100%;font:inherit}
+  .taz-select.is-open{z-index:25}
+  .taz-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:10px 13px;border:1px solid #D6D6D6;border-radius:13px;background:#fff;color:var(--navy);font:500 14px/1.4 Inter,system-ui,sans-serif;text-align:left}
+  .taz-select-trigger .icon{flex:none;color:var(--navy)}
+  .taz-select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .taz-select-trigger:hover,.taz-select.is-open .taz-select-trigger{border-color:var(--navy)}
+  .taz-select-trigger:focus-visible,.taz-select.is-open .taz-select-trigger{outline:2px solid var(--yellow);outline-offset:2px}
+  .taz-select-trigger[aria-invalid="true"]{border-color:var(--error)}
+  .taz-select-trigger:disabled{background:var(--gray-100);color:var(--gray-600);cursor:not-allowed}
+  .taz-select.is-open .taz-select-trigger .icon{transform:rotate(180deg)}
+  .taz-select-list{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:0;max-height:230px;overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid var(--gray-200);border-radius:13px;background:#fff;box-shadow:var(--shadow-md);text-align:left;z-index:30}
+  dialog .taz-select-list{position:relative;top:auto;left:auto;right:auto;margin-top:6px}
+  .taz-select-option{padding:11px 10px;border-radius:8px;cursor:pointer;font:500 13px/1.35 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+  .taz-select-option[aria-selected="true"]{background:var(--warm-100);font-weight:700}
+  .taz-select-option.is-active,.taz-select-option:hover{background:var(--yellow);color:var(--navy-deep)}
+  .taz-select-option[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+  .profile-form .whatsapp-input-group .taz-select-trigger{padding-inline:9px;font-size:13px}
+  .profile-form .whatsapp-input-group .taz-select-list{min-width:215px}
+  .panel-heading .taz-select{width:auto;min-width:110px}
+  .panel-heading .taz-select-trigger{min-height:35px;font-size:12px}
+  .discovery-form .taz-select-trigger{min-height:52px;font-size:15px}
+  .auth-form input:not([type=checkbox]),.profile-form input:not([type=checkbox]),.phase3-form input:not([type=checkbox]),.phase3-form textarea,.discovery-form input:not([type=checkbox]){border:1px solid #D6D6D6;border-radius:13px;background:#fff;color:var(--navy)}
+  input:not([type=checkbox]):not([type=radio]):focus,textarea:focus{outline:2px solid var(--yellow);outline-offset:1px}
+  .top-search input:focus,.mobile-search input:focus{outline:none}
+  .auth-form input[type=checkbox],.profile-form input[type=checkbox],.phase3-form input[type=checkbox],.discovery-form input[type=checkbox]{accent-color:var(--yellow-dark)}
+  /* Ubicación centrada, sin código postal ni controles del sistema. */
+  .location-dialog{width:min(92vw,620px);max-width:620px;margin:auto;border:1px solid var(--yellow-dark);border-radius:24px;padding:28px 26px 22px;max-height:90dvh}
+  .location-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
+  .location-brand{display:flex;justify-content:center;align-items:center;min-height:42px;margin:0 auto 18px}
+  .location-brand-logo{display:block;width:174px;max-width:55%;height:auto;object-fit:contain}
+  .location-dialog .dialog-close{border-radius:50%;border-color:var(--navy);width:40px;height:40px;right:18px;top:18px}
+  .location-dialog h2{font-size:clamp(22px,4vw,28px);letter-spacing:-.5px;margin:0 auto 8px;padding-inline:8px}
+  .location-dialog>p{font-size:14px;margin:0 auto 22px}
+  .location-dialog .discovery-form{gap:13px}
+  .location-dialog .location-field{min-width:0;gap:6px}
+  .location-city-field{padding-top:13px;border-top:1px dashed var(--gray-200)}
+  .location-dialog .taz-select-trigger{border-radius:12px}
+  .location-continue{min-height:48px;border-radius:999px;background:var(--navy-deep);color:#fff;font-size:14px}
+  .location-continue:hover{background:var(--charcoal)}
+  .location-dialog .location-suggest{border:0;background:none;color:var(--navy);text-decoration:underline;min-height:32px;font:600 12px Inter,sans-serif}
+  .location-dialog .form-status:empty{display:none}
+  @media(min-width:801px){
+    .category-rail .category-name{white-space:nowrap}
+    #offerGrid.expanded-offers{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  }
+  @media(max-width:800px){
+    .site-header{border-top:0}
+    .header-main{height:64px;padding-inline:13px;gap:9px}
+    .mobile-menu-button{display:grid;flex:none;width:34px;height:38px;border:0;background:transparent;color:var(--navy);padding:0}
+    .brand-logo-image{width:155px;max-width:155px}
+    .header-actions{margin-left:auto;gap:7px}
+    .header-actions>.header-favorites{display:grid;width:36px;height:38px;border:0;background:transparent}
+    .header-actions>.header-favorites[aria-pressed="true"]{background:var(--navy);color:var(--yellow)}
+    .site-header .profile-switcher{width:38px;height:38px;min-height:38px;padding:2px;justify-content:center;background:var(--navy)}
+    .site-header .profile-switcher .avatar{width:30px;height:30px;border-radius:50%}
+    .site-header .profile-menu{right:12px;top:60px}
+    .mobile-tools.container{display:block;width:100%;max-width:none;padding:0 14px 12px;background:var(--yellow)}
+    .mobile-search{width:100%;min-height:46px;display:flex;border-radius:999px;background:#fff;border:1px solid var(--navy);padding:3px 4px 3px 15px;gap:7px}
+    .mobile-search .search-submit{width:36px;height:36px}
+    .category-strip{height:auto;padding:8px 0;background:#fff}
+    .category-strip .category-nav-inner{width:100%;max-width:none;padding:0 12px}
+    .category-rail{gap:5px;padding-bottom:2px}
+    .category-next{display:none}
+    .category-rail .category-chip{height:auto;min-width:70px;max-width:88px;padding:3px 3px 5px;gap:5px;flex-direction:column;justify-content:flex-start;border:0;background:transparent!important;color:var(--navy)!important}
+    .category-rail .category-chip .chip-glyph{width:45px;height:45px;border-radius:50%;background:var(--gray-100);border:1px solid transparent}
+    .category-rail .category-chip.active .chip-glyph,.category-rail .category-chip:hover .chip-glyph{background:var(--yellow);border-color:var(--yellow-dark)}
+    .category-rail .category-chip .category-icon{width:23px;height:23px}
+    .category-name{font-size:10px;white-space:normal;text-align:center;line-height:1.25;max-width:84px}
+    .hero-section{min-height:0;margin:0;background:linear-gradient(110deg,var(--navy-deep),var(--charcoal));color:white}
+    .hero-section:before,.hero-section:after,.hero-section .hero-visual,.hero-section .trust-row,.hero-section .hero-copy>p,.hero-section .eyebrow,.hero-section .button-ghost{display:none}
+    .hero-grid{display:block;width:100%;padding-inline:16px}
+    .hero-copy{padding:18px 0 19px;text-align:center}
+    .hero-copy h1{font-size:clamp(23px,5.8vw,33px);line-height:1.18;letter-spacing:-.6px;color:#fff;margin:0 0 12px}
+    .hero-copy h1 em{color:var(--yellow)}
+    .hero-copy h1 em:after{display:none}
+    .hero-actions{margin:0;display:flex;justify-content:center}
+    .hero-section .button-primary{background:var(--yellow);color:var(--navy-deep);width:auto;min-height:34px;padding:0 17px;font-size:11px;border-radius:999px;box-shadow:none}
+    .hero-section .button-primary:hover{background:var(--yellow-dark);color:var(--navy)}
+    #offersSection{padding:14px 0 26px;width:100%;max-width:none;scroll-margin-top:200px}
+    #offersSection .location-pill{width:calc(100% - 28px);margin:0 14px 15px;padding:9px 12px;gap:5px;font-size:12px;background:var(--gray-100)}
+    #offersSection .location-pill button{font-size:12px;color:var(--navy)}
+    #offersSection .section-heading{margin:0 14px 14px;align-items:center;gap:8px}
+    #offersSection .section-heading h2{font-size:22px;letter-spacing:-.55px;margin:0}
+    #offersSection .section-heading p,#offersSection .section-kicker{display:none}
+    #offersSection .section-heading .text-button{font-size:11px;color:var(--navy);white-space:nowrap}
+    #filterSummary{margin:0 14px 12px}
+    #offerGrid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(240px,72vw,320px);gap:13px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 14px 10px}
+    #offerGrid::-webkit-scrollbar{display:none}
+    #offerGrid.expanded-offers{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:12px}
+    #offerGrid:has(.service-unavailable){grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible}
+    #offerGrid .offer-card{display:block;min-height:0;width:100%;max-width:none;border:0;border-radius:0;background:#fff;box-shadow:none;scroll-snap-align:start;scroll-margin-inline-start:14px;overflow:hidden}
+    #offerGrid .offer-card:hover{transform:none;box-shadow:none}
+    #offerGrid .offer-image-button{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+    #offerGrid .favorite-button{top:8px;right:8px;width:34px;height:34px}
+    #offerGrid .offer-body{display:flex;flex-direction:column;gap:4px;padding:8px 0 4px;min-width:0}
+    #offerGrid .offer-merchant{order:0;font-size:11px}
+    #offerGrid .offer-title{order:1;font-size:14px;min-height:0;margin:0;line-height:1.35}
+    #offerGrid .offer-location{order:2;margin:0;font-size:11px}
+    #offerGrid .offer-meta{order:3;justify-content:flex-start}
+    #offerGrid .offer-category,#offerGrid .offer-tags{display:none}
+    #offerGrid .rating{font-size:11px}
+    #offerGrid .offer-price-row{order:4;margin-top:4px;padding-top:5px;gap:5px}
+    #offerGrid .club-card-price{padding:8px 9px}
+    #offerGrid .club-card-label{font-size:9px}
+    #offerGrid .club-card-price .club-price{font-size:18px}
+    #offerGrid .club-price-line{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px}
+    #offerGrid .club-cashback-pill,#offerGrid .public-cashback-pill{font-size:8px}
+    #offerGrid .public-price-label,#offerGrid .normal-price{font-size:9px}
+    #offerGrid .public-card-price .offer-price{font-size:14px}
+    #offerGrid .public-card-price>span{flex-wrap:wrap;gap:4px}
+    #offerGrid .public-cashback-pill{margin-left:0}
+    #offerGrid.expanded-offers .offer-title{font-size:12px}
+    #offerGrid.expanded-offers .club-card-price .club-price{font-size:16px}
+    #offerGrid.expanded-offers .club-card-label{font-size:8px}
+    #offerGrid .skeleton-card{min-height:230px;background:var(--gray-100);border-radius:12px}
+    #offersEmpty{margin-inline:14px}
+    .location-dialog{width:calc(100% - 28px);max-width:520px;margin:auto;padding:24px 18px 19px;border-radius:20px}
+    .location-dialog h2{font-size:23px}
+    .location-dialog .dialog-close{top:12px;right:12px;width:34px;height:34px}
+  }
+  @media(max-width:360px){.brand-logo-image{width:132px;max-width:132px}.header-main{gap:6px}.header-actions{gap:3px}#offerGrid.expanded-offers{grid-template-columns:1fr}.location-dialog h2{font-size:21px}}
+</style>
+
   </head>
   <body>
     <script>
@@ -220,6 +371,7 @@
     <div class="app-shell" id="appShell">
   <header class="site-header" id="siteHeader">
     <div class="header-main container">
+      <button class="mobile-menu-button icon-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="profileMenu"><span class="icon" data-icon="menu"></span></button>
       <button class="brand-button" type="button" data-route="home" aria-label="Ir al inicio de Tazmany">
         <img id="brandLogo" class="brand-logo-image" alt="Tazmany" hidden>
         <span id="brandFallback" class="brand-lockup" aria-label="Tazmany">
@@ -227,19 +379,18 @@
           <span class="brand-name"><span>Tazma</span><strong>ny</strong></span>
         </span>
       </button>
+      <form class="top-search" id="topSearchForm" role="search">
+        <input id="topSearchInput" type="search" placeholder="¿Qué plan buscas hoy?" autocomplete="off" aria-label="Buscar ofertas">
+        <button class="search-submit" type="submit" aria-label="Buscar"><span class="icon" data-icon="search"></span></button>
+      </form>
       <button class="location-control desktop-location" type="button" data-open-location aria-label="Cambiar ciudad">
         <span class="icon" data-icon="pin"></span>
         <span><small>Explorando</small><strong id="selectedCityLabel">Lima</strong></span>
         <span class="icon icon-sm" data-icon="chevron"></span>
       </button>
-      <form class="top-search" id="topSearchForm" role="search">
-        <span class="icon" data-icon="search"></span>
-        <input id="topSearchInput" type="search" placeholder="¿Qué plan buscas hoy?" autocomplete="off" aria-label="Buscar ofertas">
-        <kbd>⌘ K</kbd>
-      </form>
       <nav class="header-actions" aria-label="Acciones de usuario">
-        <button class="icon-button" type="button" aria-label="Favoritos"><span class="icon" data-icon="heart"></span></button>
-        <button class="profile-switcher" id="profileSwitcher" type="button" aria-expanded="false">
+        <button class="icon-button header-favorites" type="button" data-show-favorites aria-label="Favoritos" aria-pressed="false"><span class="icon" data-icon="heart"></span></button>
+        <button class="profile-switcher" id="profileSwitcher" type="button" aria-label="Mi cuenta" aria-expanded="false" aria-controls="profileMenu">
           <span class="avatar avatar-savings" id="headerAvatar">T</span>
           <span class="profile-copy"><small id="authStateLabel">Tu cuenta</small><strong id="profileLabel">Ingresar</strong></span>
           <span class="icon icon-sm" data-icon="chevron"></span>
@@ -256,15 +407,14 @@
         <button type="button" id="logoutMenuButton" hidden><span class="menu-icon cream"><span class="icon" data-icon="close"></span></span><span><strong>Cerrar sesión</strong><small>Salir de este dispositivo</small></span></button>
       </div>
     </div>
-    <div class="category-strip" id="categoryStrip"><div class="container skeleton-line"></div></div>
+    <div class="mobile-tools container" id="mobileHeaderSearch">
+      <form class="mobile-search" id="mobileSearchForm" role="search"><input id="mobileSearchInput" type="search" placeholder="¿Qué plan buscas hoy?" aria-label="Buscar ofertas" autocomplete="off"><button class="search-submit" type="submit" aria-label="Buscar"><span class="icon" data-icon="search"></span></button></form>
+    </div>
+    <nav class="category-strip" id="categoryStrip" aria-label="Categorías de ofertas"><div class="container skeleton-line"></div></nav>
   </header>
 
   <main id="mainContent" tabindex="-1">
     <section id="homeView" class="view" data-view="home">
-      <div class="mobile-tools container">
-        <button class="location-control" type="button" data-open-location><span class="icon" data-icon="pin"></span><span><small>Explorar</small><strong data-selected-city>Lima</strong></span><span class="icon icon-sm" data-icon="chevron"></span></button>
-        <form class="mobile-search" id="mobileSearchForm"><span class="icon" data-icon="search"></span><input id="mobileSearchInput" type="search" placeholder="Buscar ofertas"></form>
-      </div>
       <section class="hero-section">
         <div class="container hero-grid">
           <div class="hero-copy">
@@ -293,8 +443,8 @@
       <section class="section container" id="offersSection">
         <div class="location-pill"><span class="icon" data-icon="pin"></span><strong>Ofertas en <span data-selected-city>Lima</span></strong><button type="button" data-open-location>Cambiar ciudad</button></div>
         <div class="section-heading">
-          <div><span class="section-kicker">Favoritas de la comunidad</span><h2>Ofertas que están volando</h2><p>Precios especiales en experiencias locales seleccionadas.</p></div>
-          <button class="text-button" type="button" data-clear-filter>Ver todas <span class="icon icon-sm" data-icon="arrow"></span></button>
+          <div><span class="section-kicker">Favoritas de la comunidad</span><h2>Ofertas destacadas</h2><p>Precios especiales en experiencias locales seleccionadas.</p></div>
+          <button class="text-button" type="button" data-show-all-offers><span id="allOffersLabel">Ver todas</span> <span class="icon icon-sm" data-icon="arrow"></span></button>
         </div>
         <div class="filter-summary" id="filterSummary" hidden><span id="filterSummaryText"></span><button type="button" data-clear-filter>Limpiar filtros</button></div>
         <div class="offer-grid" id="offerGrid" aria-live="polite">
@@ -569,16 +719,18 @@
 
     <dialog class="discovery-dialog location-dialog" id="locationDialog" aria-labelledby="locationDialogTitle">
   <button class="dialog-close icon-button" type="button" data-dismiss-location aria-label="Cerrar"><span class="icon" data-icon="close"></span></button>
-  <div class="dialog-brand-mark"><span class="icon" data-icon="pin"></span></div>
-  <span class="section-kicker">OFERTAS CERCA DE TI</span>
-  <h2 id="locationDialogTitle">¿Dónde quieres explorar?</h2>
-  <p>Elige tu ciudad sin registrarte. No cambiaremos esta selección sin preguntarte.</p>
+  <div class="location-brand">
+    <img id="locationBrandLogo" class="location-brand-logo" alt="Tazmany" hidden>
+    <span id="locationBrandFallback" class="brand-name"><span>Tazma</span><strong>ny</strong></span>
+  </div>
+  <h2 id="locationDialogTitle">Selecciona tu ubicación</h2>
+  <p>Descubre las mejores ofertas cerca de ti.</p>
   <form id="locationForm" class="discovery-form">
-    <label>País<select id="locationCountry" name="countryCode" required></select></label>
-    <label>Ciudad<select id="locationCity" name="cityId" required></select></label>
-    <button class="button button-ghost button-block location-suggest" id="suggestLocationButton" type="button"><span class="icon" data-icon="compass"></span> Sugerir con mi ubicación</button>
+    <label class="location-field"><span>País</span><select id="locationCountry" name="countryCode" required></select></label>
+    <label class="location-field location-city-field"><span>Ciudad</span><select id="locationCity" name="cityId" required></select></label>
+    <button class="button button-primary button-block location-continue" type="submit">Continuar</button>
+    <button class="location-suggest" id="suggestLocationButton" type="button"><span class="icon icon-sm" data-icon="compass"></span> Usar mi ubicación actual</button>
     <small id="locationStatus" class="form-status" aria-live="polite"></small>
-    <button class="button button-primary button-block" type="submit">Ver ofertas en esta ciudad</button>
   </form>
 </dialog>
 
@@ -662,6 +814,7 @@
   const ICONS = {
     pin:'<path d="M12 21s6-5 6-11a6 6 0 1 0-12 0c0 6 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/>',chevron:'<path d="m8 10 4 4 4-4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5a5.5 5.5 0 0 0 1.1-8.9Z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',store:'<path d="M3 9h18l-2-5H5L3 9Z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/>',arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',verified:'<path d="M20 7 9 18l-5-5"/>',coupon:'<path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4V5Z"/><path d="M12 7v2m0 3v2m0 3v1"/>',wallet:'<path d="M3 6h16v14H3z"/><path d="M3 8V4h13v4m2 4h3v4h-3"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',celebrate:'<path d="m4 20 4-12 8 8-12 4Z"/><path d="M14 4h.01M19 9h.01M18 3l-2 2M21 6l-2 1M12 2l-1 2"/>',home:'<path d="m3 11 9-8 9 8v10h-6v-6H9v6H3V11Z"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6m-6 4h6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',support:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-1 .4-1 1.2-1 2.2M12 17h.01"/>',sparkle:'<path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/>',scan:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8"/>',campaign:'<path d="m3 11 14-6v14L3 13v-2Z"/><path d="m7 14 1 6h4l-1-5"/>',star:'<path d="m12 2 3 6 7 .9-5 4.8 1.2 6.8L12 17l-6.2 3.5L7 13.7 2 8.9 9 8l3-6Z"/>',branch:'<path d="M5 21V7l7-4 7 4v14M3 21h18M9 10h6m-6 4h6m-6 4h6"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/>',trend:'<path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/>'
   };
+  ICONS.menu='<path d="M4 6h16M4 12h16M4 18h16"/>';
   ICONS.crown='<path d="m3 7 4 4 5-7 5 7 4-4-2 11H5L3 7Z"/><path d="M6 21h12"/>';
   ICONS.mail='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';
   const CATEGORY_ICON_IDS = new Set(['all','restaurant','sparkles','wellness','fitness','car','ticket','travel','services','products','home','education','pets','gifts','digital','seasonal']);
@@ -669,18 +822,18 @@
   const date = value => value ? new Intl.DateTimeFormat('es-PE',{day:'2-digit',month:'short',year:'numeric',timeZone:'America/Lima'}).format(new Date(value)) : '';
   const escapeHtml = value => String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 
-  const state = { view:'home', publicData:null, publicCacheRendered:false, backendAvailable:false, query:'', categoryId:'', favorites:new Set(), customerLoaded:false, customerData:null, customerPromise:null, merchantLoaded:false, adminLoaded:false, merchantWorkspace:null, auth:null, otpChallenge:null, googleNonce:'', googleLoginPending:false, location:readStoredLocation() };
+  const state = { view:'home', publicData:null, publicCacheRendered:false, backendAvailable:false, query:'', categoryId:'', favorites:new Set(), favoritesOnly:false, allOffersLayout:false, customerLoaded:false, customerData:null, customerPromise:null, merchantLoaded:false, adminLoaded:false, merchantWorkspace:null, auth:null, otpChallenge:null, googleNonce:'', googleLoginPending:false, location:readStoredLocation() };
   const fallback = createFallbackData();
   const PUBLIC_CACHE_TTL_MS = 24*60*60*1000;
 
   document.addEventListener('DOMContentLoaded', init);
   async function init(){
-    applyLogo();hydrateIcons(document);populatePhoneCountries('PE');bindGlobalEvents();const cached=hydrateCachedPublicData();if(!cached)renderInitialCategoryStrip();await Promise.all([loadPublicData({silent:cached}),restoreSession()]);initGoogleIdentity();if(state.auth&&!state.auth.needsProfile)prefetchCustomerDashboard().catch(()=>{});navigate(window.TAZMANY_INITIAL_VIEW||'home',false);initDiscoveryExperience();
+    applyLogo();hydrateIcons(document);populatePhoneCountries('PE');bindGlobalEvents();initCustomSelects();const cached=hydrateCachedPublicData();if(!cached)renderInitialCategoryStrip();await Promise.all([loadPublicData({silent:cached}),restoreSession()]);initGoogleIdentity();if(state.auth&&!state.auth.needsProfile)prefetchCustomerDashboard().catch(()=>{});navigate(window.TAZMANY_INITIAL_VIEW||'home',false);initDiscoveryExperience();
   }
   function renderInitialCategoryStrip(){const current=state.publicData;state.publicData={categories:fallback.categories};renderCategories();state.publicData=current;syncLocationLabels();renderClubPlan()}
   function applyLogo(){
     const url=window.TAZMANY_CONFIG&&window.TAZMANY_CONFIG.logoUrl;
-    if(!url)return;[['brandLogo','brandFallback'],['footerBrandLogo','footerBrandFallback']].forEach(([imageId,fallbackId])=>{const img=document.getElementById(imageId);if(!img)return;img.src=url;img.onload=()=>{img.hidden=false;document.getElementById(fallbackId).hidden=true};img.onerror=()=>{img.hidden=true}});
+    if(!url)return;[['brandLogo','brandFallback'],['footerBrandLogo','footerBrandFallback'],['locationBrandLogo','locationBrandFallback']].forEach(([imageId,fallbackId])=>{const img=document.getElementById(imageId);if(!img)return;img.src=url;img.onload=()=>{img.hidden=false;document.getElementById(fallbackId).hidden=true};img.onerror=()=>{img.hidden=true}});
   }
   function hydrateIcons(root){
     root.querySelectorAll('[data-icon]:not([data-icon-ready])').forEach(el=>{const name=el.dataset.icon;el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||ICONS.sparkle}</svg>`;el.dataset.iconReady='1'});
@@ -692,16 +845,19 @@
   function bindGlobalEvents(){
     document.addEventListener('click',event=>{
       const route=event.target.closest('[data-route]');if(route){navigate(route.dataset.route);closeProfileMenu();return}
-      if(event.target.closest('[data-clear-filter]')){state.query='';state.categoryId='';syncSearchInputs('');renderCategories();renderOffers();return}
-      if(event.target.closest('[data-focus-search]')){navigate('home');setTimeout(()=>document.getElementById('mobileSearchInput').focus(),80);return}
+      if(event.target.closest('[data-clear-filter]')){state.query='';state.categoryId='';state.favoritesOnly=false;state.allOffersLayout=false;syncSearchInputs('');renderCategories();renderOffers();return}
+      if(event.target.closest('[data-show-all-offers]')){state.query='';state.categoryId='';state.favoritesOnly=false;state.allOffersLayout=!state.allOffersLayout;syncSearchInputs('');renderCategories();renderOffers();return}
+      if(event.target.closest('[data-show-favorites]')){navigate('home');state.favoritesOnly=!state.favoritesOnly;state.categoryId='';state.query='';syncSearchInputs('');renderCategories();renderOffers();document.getElementById('offersSection').scrollIntoView({behavior:'smooth'});return}
+      if(event.target.closest('[data-focus-search]')){navigate('home');setTimeout(()=>document.getElementById(window.matchMedia('(max-width:800px)').matches?'mobileSearchInput':'topSearchInput').focus(),80);return}
       if(event.target.closest('[data-open-location]')){openLocationDialog();return}
       if(event.target.closest('[data-open-club]')){document.getElementById('clubDialog').showModal();return}
       if(event.target.closest('[data-dismiss-location]')){document.getElementById('locationDialog').close();return}
       if(event.target.closest('[data-dismiss-subscriber]')){rememberSubscriberDismissal();document.getElementById('subscriberDialog').close();return}
       if(event.target.closest('[data-close-dialog]'))event.target.closest('dialog')?.close();
-      if(!event.target.closest('#profileSwitcher')&&!event.target.closest('#profileMenu'))closeProfileMenu();
+      if(!event.target.closest('#profileSwitcher')&&!event.target.closest('#profileMenu')&&!event.target.closest('#mobileMenuButton'))closeProfileMenu();
     });
-    document.getElementById('profileSwitcher').addEventListener('click',()=>{if(!state.auth){openAuthDialog();return}const menu=document.getElementById('profileMenu');menu.hidden=!menu.hidden;document.getElementById('profileSwitcher').setAttribute('aria-expanded',String(!menu.hidden))});
+    document.getElementById('profileSwitcher').addEventListener('click',()=>{if(!state.auth){openAuthDialog();return}toggleProfileMenu()});
+    document.getElementById('mobileMenuButton').addEventListener('click',toggleProfileMenu);
     document.getElementById('loginMenuButton').addEventListener('click',openAuthDialog);
     document.getElementById('logoutMenuButton').addEventListener('click',logout);
     document.getElementById('sessionsMenuButton').addEventListener('click',openSessionsDialog);
@@ -714,8 +870,8 @@
     document.getElementById('saveAndSubmitCampaignButton').addEventListener('click',event=>saveCampaign(event,true));
     document.getElementById('generateContractButton').addEventListener('click',generateContract);
     document.getElementById('acceptContractButton').addEventListener('click',acceptContract);
-    ['topSearchForm','mobileSearchForm'].forEach(id=>document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();state.query=e.currentTarget.querySelector('input').value.trim();syncSearchInputs(state.query);navigate('home');renderOffers();document.getElementById('offersSection').scrollIntoView({behavior:'smooth'})}));
-    ['topSearchInput','mobileSearchInput'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{state.query=e.target.value.trim();syncSearchInputs(state.query);renderOffers()}));
+    ['topSearchForm','mobileSearchForm'].forEach(id=>document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();state.favoritesOnly=false;state.query=e.currentTarget.querySelector('input').value.trim();syncSearchInputs(state.query);navigate('home');renderOffers();document.getElementById('offersSection').scrollIntoView({behavior:'smooth'})}));
+    ['topSearchInput','mobileSearchInput'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{state.favoritesOnly=false;state.query=e.target.value.trim();syncSearchInputs(state.query);renderOffers()}));
     document.getElementById('exploreOffers').addEventListener('click',()=>document.getElementById('offersSection').scrollIntoView({behavior:'smooth'}));
     document.getElementById('howItWorksButton').addEventListener('click',()=>document.getElementById('howDialog').showModal());
     document.getElementById('offerDialog').querySelector('.dialog-close').addEventListener('click',()=>document.getElementById('offerDialog').close());
@@ -725,17 +881,106 @@
     document.getElementById('newsletterForm').addEventListener('submit',event=>submitMarketingSubscription(event,'FOOTER'));
     document.getElementById('subscriberForm').addEventListener('submit',event=>submitMarketingSubscription(event,'WEB_MODAL'));
     document.getElementById('locationForm').addEventListener('submit',saveLocationSelection);
-    document.getElementById('locationCountry').addEventListener('change',populateLocationCities);
+    document.getElementById('locationCountry').addEventListener('change',()=>{populateLocationCities();syncCustomSelects()});
     document.getElementById('suggestLocationButton').addEventListener('click',suggestNearestCity);
-    window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();navigate('home');document.getElementById('topSearchInput').focus()}});
+    window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();navigate('home');document.getElementById(window.matchMedia('(max-width:800px)').matches?'mobileSearchInput':'topSearchInput').focus()}});
   }
-  function closeProfileMenu(){const menu=document.getElementById('profileMenu');menu.hidden=true;document.getElementById('profileSwitcher').setAttribute('aria-expanded','false')}
+  function toggleProfileMenu(){const menu=document.getElementById('profileMenu');menu.hidden=!menu.hidden;for(const id of ['profileSwitcher','mobileMenuButton'])document.getElementById(id).setAttribute('aria-expanded',String(!menu.hidden))}
+
+  // Los select originales mantienen FormData, validación y eventos de negocio.
+  const customSelects=new WeakMap();let selectSequence=0;let openedSelect=null;
+  function initCustomSelects(){
+    syncCustomSelects();
+    const observer=new MutationObserver(()=>syncCustomSelects());
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','selected','open','hidden']});
+    document.addEventListener('pointerdown',event=>{if(openedSelect&&!openedSelect.wrap.contains(event.target))closeCustomSelect(openedSelect)});
+    document.addEventListener('reset',()=>queueMicrotask(syncCustomSelects),true);
+    document.addEventListener('close',event=>{if(openedSelect&&event.target.contains(openedSelect.wrap))closeCustomSelect(openedSelect)},true);
+  }
+  function syncCustomSelects(){document.querySelectorAll('select:not([multiple])').forEach(syncCustomSelect);if(openedSelect&&!openedSelect.wrap.isConnected)closeCustomSelect(openedSelect)}
+  function selectLabel(select,option,full=false){
+    if(!option)return 'Seleccionar';
+    if(select.id==='locationCountry')return phoneFlag(option.value)+' '+option.textContent;
+    if(full&&select.id==='profilePhoneCountry'&&option.title)return option.title+' · '+option.textContent;
+    return option.textContent;
+  }
+  function syncCustomSelect(select){
+    if(!select||select.multiple)return;
+    let entry=customSelects.get(select);
+    if(!entry){
+      const wrap=document.createElement('div');wrap.className='taz-select';
+      const trigger=document.createElement('button');trigger.type='button';trigger.className='taz-select-trigger';trigger.setAttribute('role','combobox');trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+      const id='taz-list-'+(++selectSequence);trigger.setAttribute('aria-controls',id);
+      const value=document.createElement('span');value.className='taz-select-value';
+      const chevron=document.createElement('span');chevron.className='icon icon-sm';chevron.dataset.icon='chevron';trigger.append(value,chevron);
+      const list=document.createElement('div');list.id=id;list.className='taz-select-list';list.setAttribute('role','listbox');list.hidden=true;
+      const label=select.getAttribute('aria-label')||Array.from(select.labels||[]).map(x=>Array.from(x.childNodes).filter(n=>n.nodeType===3||n.nodeName==='SPAN').map(n=>n.textContent.trim()).join(' ')).join(' ').trim()||select.name||'Seleccionar opción';
+      trigger.setAttribute('aria-label',label);list.setAttribute('aria-label',label);wrap.append(trigger,list);
+      select.after(wrap);select.classList.add('taz-native-select');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
+      entry={select,wrap,trigger,value,list,active:-1,signature:''};customSelects.set(select,entry);hydrateIcons(wrap);
+      trigger.addEventListener('click',event=>{event.preventDefault();if(openedSelect===entry)closeCustomSelect(entry);else openCustomSelect(entry)});
+      trigger.addEventListener('keydown',event=>customSelectKey(entry,event));
+      trigger.addEventListener('blur',()=>{if(openedSelect===entry)closeCustomSelect(entry)});
+      list.addEventListener('pointerdown',event=>event.preventDefault());
+      list.addEventListener('click',event=>{const option=event.target.closest('[data-option-index]');if(option){event.preventDefault();chooseCustomOption(entry,Number(option.dataset.optionIndex))}});
+      select.addEventListener('change',()=>syncCustomSelect(select));
+      select.addEventListener('focus',()=>trigger.focus());
+      select.addEventListener('invalid',event=>{event.preventDefault();trigger.setAttribute('aria-invalid','true');trigger.focus()});
+    }
+    const option=select.options[select.selectedIndex];const label=selectLabel(select,option);
+    if(entry.value.textContent!==label)entry.value.textContent=label;
+    const disabled=select.disabled||select.options.length===0;if(entry.trigger.disabled!==disabled)entry.trigger.disabled=disabled;
+    if(select.required&&!entry.trigger.hasAttribute('aria-required'))entry.trigger.setAttribute('aria-required','true');
+    if(select.validity.valid&&entry.trigger.hasAttribute('aria-invalid'))entry.trigger.removeAttribute('aria-invalid');
+    const signature=Array.from(select.options).map(o=>[o.value,o.textContent,o.title,o.disabled,o.hidden]).join('|')+'#'+select.selectedIndex;
+    if(entry.signature!==signature){entry.signature=signature;if(openedSelect===entry){renderCustomOptions(entry);setCustomActive(entry,select.selectedIndex)}}
+    if(openedSelect===entry&&(disabled||!entry.wrap.getClientRects().length))closeCustomSelect(entry);
+  }
+  function renderCustomOptions(entry){
+    const fragment=document.createDocumentFragment();
+    Array.from(entry.select.options).forEach((option,index)=>{
+      if(option.hidden)return;const item=document.createElement('div');item.id=entry.list.id+'-'+index;item.className='taz-select-option';item.dataset.optionIndex=String(index);item.setAttribute('role','option');item.setAttribute('aria-selected',String(index===entry.select.selectedIndex));if(option.disabled)item.setAttribute('aria-disabled','true');
+      item.textContent=selectLabel(entry.select,option,true);fragment.append(item);
+    });
+    entry.list.replaceChildren(fragment);
+  }
+  function openCustomSelect(entry){
+    if(entry.trigger.disabled)return;if(openedSelect)closeCustomSelect(openedSelect);syncCustomSelect(entry.select);renderCustomOptions(entry);openedSelect=entry;
+    entry.list.hidden=false;entry.trigger.setAttribute('aria-expanded','true');entry.wrap.classList.add('is-open');setCustomActive(entry,entry.select.selectedIndex);
+  }
+  function closeCustomSelect(entry){
+    entry.list.hidden=true;entry.trigger.setAttribute('aria-expanded','false');entry.trigger.removeAttribute('aria-activedescendant');entry.wrap.classList.remove('is-open');if(openedSelect===entry)openedSelect=null;
+  }
+  function setCustomActive(entry,index){
+    const enabled=Array.from(entry.select.options).map((o,i)=>!o.disabled&&!o.hidden?i:-1).filter(i=>i>=0);
+    if(!enabled.includes(index))index=enabled[0]??-1;entry.active=index;
+    entry.list.querySelectorAll('[data-option-index]').forEach(item=>item.classList.toggle('is-active',Number(item.dataset.optionIndex)===index));
+    const option=entry.list.querySelector('[data-option-index="'+index+'"]');if(option){entry.trigger.setAttribute('aria-activedescendant',option.id);const top=option.offsetTop;if(top<entry.list.scrollTop)entry.list.scrollTop=top;else if(top+option.offsetHeight>entry.list.scrollTop+entry.list.clientHeight)entry.list.scrollTop=top+option.offsetHeight-entry.list.clientHeight}
+  }
+  function chooseCustomOption(entry,index){
+    const option=entry.select.options[index];if(!option||option.disabled||option.hidden)return;const changed=entry.select.selectedIndex!==index;entry.select.selectedIndex=index;closeCustomSelect(entry);syncCustomSelect(entry.select);entry.trigger.focus();
+    if(changed){entry.select.dispatchEvent(new Event('input',{bubbles:true}));entry.select.dispatchEvent(new Event('change',{bubbles:true}))}
+  }
+  function customSelectKey(entry,event){
+    const key=event.key;const open=openedSelect===entry;
+    if(key==='Escape'&&open){event.preventDefault();event.stopPropagation();closeCustomSelect(entry);return}
+    if(key==='Tab'){if(open)closeCustomSelect(entry);return}
+    if(['Enter',' ','ArrowDown','ArrowUp','Home','End'].includes(key)){
+      event.preventDefault();if(!open){openCustomSelect(entry);return}
+      if(key==='Enter'||key===' '){chooseCustomOption(entry,entry.active);return}
+      const enabled=Array.from(entry.select.options).map((o,i)=>!o.disabled&&!o.hidden?i:-1).filter(i=>i>=0);
+      const at=enabled.indexOf(entry.active);const index=key==='Home'?enabled[0]:key==='End'?enabled[enabled.length-1]:enabled[Math.max(0,Math.min(enabled.length-1,at+(key==='ArrowDown'?1:-1)))];setCustomActive(entry,index);return;
+    }
+    if(key.length===1&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();if(!open)openCustomSelect(entry);const q=normalize(key);const index=Array.from(entry.select.options).findIndex(o=>!o.disabled&&!o.hidden&&normalize(o.title||o.textContent).startsWith(q));if(index>=0)setCustomActive(entry,index)}
+  }
+
+  function closeProfileMenu(){const menu=document.getElementById('profileMenu');menu.hidden=true;for(const id of ['profileSwitcher','mobileMenuButton'])document.getElementById(id).setAttribute('aria-expanded','false')}
   function syncSearchInputs(value){document.getElementById('topSearchInput').value=value;document.getElementById('mobileSearchInput').value=value}
   function phoneFlag(iso){return String(iso||'').toUpperCase().replace(/[A-Z]/g,char=>String.fromCodePoint(127397+char.charCodeAt(0)))}
   function populatePhoneCountries(selectedIso){
     const select=document.getElementById('profilePhoneCountry');if(!select)return;const countries=Array.isArray(window.TAZMANY_PHONE_COUNTRIES)?window.TAZMANY_PHONE_COUNTRIES:[];
     select.innerHTML=countries.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(country=>`<option value="${escapeHtml(country.iso)}" data-dial="${escapeHtml(country.dial)}" title="${escapeHtml(country.name)}">${phoneFlag(country.iso)} +${escapeHtml(country.dial)}</option>`).join('');
-    select.value=countries.some(country=>country.iso===selectedIso)?selectedIso:'PE';updateWhatsAppPlaceholder();
+    select.value=countries.some(country=>country.iso===selectedIso)?selectedIso:'PE';updateWhatsAppPlaceholder();syncCustomSelect(select);
   }
   function updateWhatsAppPlaceholder(){const select=document.getElementById('profilePhoneCountry');const input=document.getElementById('profilePhoneNumber');if(!select||!input)return;input.placeholder=select.value==='PE'?'999 999 999':select.value==='ES'?'612 345 678':'Número de WhatsApp'}
   function buildWhatsAppE164(countryIso,nationalValue){
@@ -779,10 +1024,10 @@
   function syncLocationLabels(){const city=currentCity();const name=city&&city.name||'Lima';document.querySelectorAll('[data-selected-city]').forEach(node=>node.textContent=name);const desktop=document.getElementById('selectedCityLabel');if(desktop)desktop.textContent=name}
   function initDiscoveryExperience(){populateLocationDialog();syncLocationLabels();if(!state.location&&state.view==='home')setTimeout(()=>document.getElementById('locationDialog').showModal(),250);else if(state.view==='home')scheduleSubscriberDialog()}
   function openLocationDialog(){populateLocationDialog();document.getElementById('locationDialog').showModal()}
-  function populateLocationDialog(){const data=state.publicData||fallback;const country=document.getElementById('locationCountry');const countries=data.countries||[{code:'PE',name:'Perú'}];country.innerHTML=countries.map(item=>`<option value="${escapeHtml(item.code)}">${escapeHtml(item.name)}</option>`).join('');country.value=state.location&&state.location.countryCode||'PE';populateLocationCities()}
-  function populateLocationCities(){const data=state.publicData||fallback;const countryCode=document.getElementById('locationCountry').value||'PE';const cities=(data.cities||[]).filter(city=>(city.countryCode||'PE')===countryCode);const select=document.getElementById('locationCity');select.innerHTML=cities.map(city=>`<option value="${escapeHtml(city.id)}">${escapeHtml(city.name)}${city.id==='city-lima'?' · ofertas disponibles':' · próximamente'}</option>`).join('');if(state.location&&cities.some(city=>city.id===state.location.cityId))select.value=state.location.cityId}
-  async function saveLocationSelection(event){event.preventDefault();const form=event.currentTarget;const location={countryCode:form.countryCode.value,cityId:form.cityId.value};localStorage.setItem('tazmany_location',JSON.stringify(location));state.location=location;document.getElementById('locationDialog').close();await loadPublicData();showToast('Ciudad actualizada',`Ahora exploras ${currentCity().name}.`);scheduleSubscriberDialog()}
-  function suggestNearestCity(){const status=document.getElementById('locationStatus');if(!navigator.geolocation){status.textContent='Tu navegador no permite sugerir una ubicación.';return}status.textContent='Buscando la ciudad más cercana…';navigator.geolocation.getCurrentPosition(position=>{const cities=(state.publicData&&state.publicData.cities||fallback.cities).filter(city=>Number.isFinite(Number(city.latitude))&&Number.isFinite(Number(city.longitude)));if(!cities.length){status.textContent='No hay coordenadas de ciudades configuradas.';return}const lat=position.coords.latitude,lng=position.coords.longitude;const nearest=cities.reduce((best,city)=>{const distance=Math.pow(lat-Number(city.latitude),2)+Math.pow(lng-Number(city.longitude),2);return !best||distance<best.distance?{city,distance}:best},null).city;document.getElementById('locationCountry').value=nearest.countryCode||'PE';populateLocationCities();document.getElementById('locationCity').value=nearest.id;status.textContent=`Sugerencia: ${nearest.name}. Confirma para aplicarla.`},()=>{status.textContent='No pudimos obtener tu ubicación. Puedes elegir la ciudad manualmente.'},{timeout:8000,maximumAge:600000})}
+  function populateLocationDialog(){const data=state.publicData||fallback;const country=document.getElementById('locationCountry');const countries=data.countries||[{code:'PE',name:'Perú'}];country.innerHTML=countries.map(item=>`<option value="${escapeHtml(item.code)}">${escapeHtml(item.name)}</option>`).join('');country.value=state.location&&state.location.countryCode||'PE';if(country.selectedIndex<0)country.selectedIndex=0;populateLocationCities();syncCustomSelects()}
+  function populateLocationCities(){const data=state.publicData||fallback;const countryCode=document.getElementById('locationCountry').value||'PE';const cities=(data.cities||[]).filter(city=>(city.countryCode||'PE')===countryCode);const select=document.getElementById('locationCity');select.innerHTML=cities.map(city=>`<option value="${escapeHtml(city.id)}">${escapeHtml(city.name)}</option>`).join('');if(state.location&&cities.some(city=>city.id===state.location.cityId))select.value=state.location.cityId;syncCustomSelect(select)}
+  async function saveLocationSelection(event){event.preventDefault();const form=event.currentTarget;const location={countryCode:form.countryCode.value,cityId:form.cityId.value};if(!location.countryCode||!location.cityId)return;localStorage.setItem('tazmany_location',JSON.stringify(location));state.location=location;document.getElementById('locationDialog').close();await loadPublicData();showToast('Ciudad actualizada',`Ahora exploras ${currentCity().name}.`);scheduleSubscriberDialog()}
+  function suggestNearestCity(){const status=document.getElementById('locationStatus');if(!navigator.geolocation){status.textContent='Tu navegador no permite sugerir una ubicación.';return}status.textContent='Buscando la ciudad más cercana…';navigator.geolocation.getCurrentPosition(position=>{const cities=(state.publicData&&state.publicData.cities||fallback.cities).filter(city=>Number.isFinite(Number(city.latitude))&&Number.isFinite(Number(city.longitude)));if(!cities.length){status.textContent='No hay coordenadas de ciudades configuradas.';return}const lat=position.coords.latitude,lng=position.coords.longitude;const nearest=cities.reduce((best,city)=>{const distance=Math.pow(lat-Number(city.latitude),2)+Math.pow(lng-Number(city.longitude),2);return !best||distance<best.distance?{city,distance}:best},null).city;document.getElementById('locationCountry').value=nearest.countryCode||'PE';populateLocationCities();document.getElementById('locationCity').value=nearest.id;syncCustomSelects();status.textContent=`Sugerencia: ${nearest.name}. Confirma para aplicarla.`},()=>{status.textContent='No pudimos obtener tu ubicación. Puedes elegir la ciudad manualmente.'},{timeout:8000,maximumAge:600000})}
   function scheduleSubscriberDialog(){if(localStorage.getItem('tazmany_marketing_subscribed'))return;const dismissed=Number(localStorage.getItem('tazmany_subscriber_dismissed_at')||0);if(Date.now()-dismissed<14*24*60*60*1000)return;setTimeout(()=>{const dialog=document.getElementById('subscriberDialog');if(!document.querySelector('dialog[open]'))dialog.showModal()},1200)}
   function rememberSubscriberDismissal(){localStorage.setItem('tazmany_subscriber_dismissed_at',String(Date.now()))}
   async function submitMarketingSubscription(event,source){event.preventDefault();const form=event.currentTarget;const email=form.querySelector('[type="email"]').value.trim();const consent=form.querySelector('[name="marketingConsent"]').checked;const city=currentCity();const status=form.querySelector('.form-status');const button=form.querySelector('[type="submit"]');button.disabled=true;status.textContent='Guardando tu preferencia…';status.classList.remove('error');try{if(isStaticPreview()){status.textContent='No pudimos conectar con el servicio.';status.classList.add('error');return}const payload={email,marketingConsent:consent,countryCode:city.countryCode||'PE',cityId:city.id,source,consentVersion:'marketing-2026-08-25'};await callServerStrict('apiSubscribeToOffers',[payload,newIdempotencyKey('marketing-subscribe')]);localStorage.setItem('tazmany_marketing_subscribed','1');status.textContent='Suscripción confirmada.';form.reset();showToast('Ya estás en la lista',`Te mostraremos novedades de ${city.name}.`);if(form.id==='subscriberForm')setTimeout(()=>document.getElementById('subscriberDialog').close(),700)}catch(error){status.textContent=error.message||'No pudimos guardar tu suscripción.';status.classList.add('error')}finally{button.disabled=false}}
@@ -795,27 +1040,30 @@
     document.querySelectorAll('.view').forEach(section=>section.hidden=section.dataset.view!==view);
     document.querySelectorAll('.mobile-nav [data-route]').forEach(button=>button.classList.toggle('active',button.dataset.route===view));
     updateAuthUi();
-    document.getElementById('categoryStrip').hidden=view!=='home';document.querySelector('.site-footer').hidden=view!=='home';
+    document.getElementById('categoryStrip').hidden=view!=='home';document.getElementById('mobileHeaderSearch').hidden=view!=='home';document.querySelector('.site-footer').hidden=view!=='home';
     if(view==='customer')loadCustomer();if(view==='merchant')loadMerchant();if(view==='admin')loadAdmin();
     if(push&&history.pushState)history.pushState({view},'',`${location.pathname}?view=${view}`);window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').focus({preventScroll:true});
   }
   window.addEventListener('popstate',e=>navigate((e.state&&e.state.view)||new URLSearchParams(location.search).get('view')||'home',false));
   function renderCategories(){
-    if(!state.publicData)return;const strip=document.getElementById('categoryStrip');strip.innerHTML='<div class="container"></div>';const box=strip.firstElementChild;
-    const all=make('button','category-chip'+(!state.categoryId?' active':''),`<span class="chip-glyph">${categoryIconMarkup('all')}</span> Todas`);all.type='button';all.onclick=()=>{state.categoryId='';renderCategories();renderOffers()};box.append(all);
-    state.publicData.categories.forEach(category=>{const button=make('button','category-chip'+(state.categoryId===category.id?' active':''),`<span class="chip-glyph">${categoryIconMarkup(category.icon)}</span> ${escapeHtml(category.name)}`);button.type='button';button.onclick=()=>{state.categoryId=category.id;renderCategories();renderOffers();document.getElementById('offersSection').scrollIntoView({behavior:'smooth'})};box.append(button)});
+    if(!state.publicData)return;const strip=document.getElementById('categoryStrip');const prior=strip.querySelector('.category-rail');const offset=prior?prior.scrollLeft:0;
+    strip.innerHTML='<div class="container category-nav-inner"><div class="category-rail"></div><button class="category-next icon-button" type="button" aria-label="Más categorías"><span class="icon" data-icon="arrow"></span></button></div>';const box=strip.querySelector('.category-rail');const next=strip.querySelector('.category-next');
+    const add=(id,name,icon)=>{const active=state.categoryId===id&&!state.favoritesOnly;const button=make('button','category-chip'+(active?' active':''),`<span class="chip-glyph">${categoryIconMarkup(icon)}</span><span class="category-name">${escapeHtml(name)}</span>`);button.type='button';button.setAttribute('aria-pressed',String(active));button.onclick=()=>{state.categoryId=id;state.favoritesOnly=false;renderCategories();renderOffers();if(id)document.getElementById('offersSection').scrollIntoView({behavior:'smooth'})};box.append(button)};
+    add('','Todas','all');(state.publicData.categories||[]).forEach(category=>add(category.id,category.name,category.icon));
+    next.onclick=()=>box.scrollTo({left:box.scrollLeft+box.clientWidth>=box.scrollWidth-4?0:box.scrollLeft+Math.max(160,box.clientWidth*.75),behavior:'smooth'});
+    hydrateIcons(strip);box.scrollLeft=offset;
   }
   function renderOffers(){
-    if(!state.publicData)return;const grid=document.getElementById('offerGrid');if(hasRemoteApi()&&!state.backendAvailable&&!(state.publicData.offers||[]).length){grid.hidden=false;grid.innerHTML='<article class="service-unavailable"><span class="icon" data-icon="support"></span><h3>No pudimos cargar las ofertas</h3><p>El servicio está temporalmente no disponible. Inténtalo nuevamente en unos minutos.</p><button class="button button-primary" type="button" onclick="location.reload()">Volver a intentar</button></article>';document.getElementById('offersEmpty').hidden=true;hydrateIcons(grid);return}const query=normalize(state.query);const offers=(state.publicData.offers||[]).filter(offer=>(!state.categoryId||offer.categoryId===state.categoryId)&&(!query||normalize(`${offer.title} ${offer.merchantName} ${offer.categoryName} ${offer.districtLabel}`).includes(query)));grid.innerHTML='';
+    if(!state.publicData)return;const grid=document.getElementById('offerGrid');grid.classList.toggle('expanded-offers',Boolean(state.allOffersLayout||state.categoryId||state.query||state.favoritesOnly));document.getElementById('allOffersLabel').textContent=state.allOffersLayout?'Ver en carrusel':'Ver todas';document.querySelectorAll('[data-show-favorites]').forEach(button=>button.setAttribute('aria-pressed',String(state.favoritesOnly)));if(hasRemoteApi()&&!state.backendAvailable&&!(state.publicData.offers||[]).length){grid.hidden=false;grid.innerHTML='<article class="service-unavailable"><span class="icon" data-icon="support"></span><h3>No pudimos cargar las ofertas</h3><p>El servicio está temporalmente no disponible. Inténtalo nuevamente en unos minutos.</p><button class="button button-primary" type="button" onclick="location.reload()">Volver a intentar</button></article>';document.getElementById('offersEmpty').hidden=true;hydrateIcons(grid);return}const query=normalize(state.query);const offers=(state.publicData.offers||[]) .filter(offer=>(!state.favoritesOnly||state.favorites.has(offer.id))&&(!state.categoryId||offer.categoryId===state.categoryId)&&(!query||normalize(`${offer.title} ${offer.merchantName} ${offer.categoryName} ${offer.districtLabel}`).includes(query)));grid.innerHTML='';grid.scrollLeft=0;
     offers.forEach(offer=>grid.append(createOfferCard(offer)));document.getElementById('offersEmpty').hidden=offers.length>0;grid.hidden=offers.length===0;
-    const summary=document.getElementById('filterSummary');summary.hidden=!state.query&&!state.categoryId;document.getElementById('filterSummaryText').textContent=`${offers.length} resultado${offers.length===1?'':'s'}${state.query?` para “${state.query}”`:''}`;
+    const summary=document.getElementById('filterSummary');summary.hidden=!state.query&&!state.categoryId&&!state.favoritesOnly;document.getElementById('filterSummaryText').textContent=`${offers.length} resultado${offers.length===1?'':'s'}${state.favoritesOnly?' en favoritos':''}${state.query?` para “${state.query}”`:''}`;
   }
   function createOfferCard(offer){
     const card=document.getElementById('offerCardTemplate').content.firstElementChild.cloneNode(true);card.dataset.offerId=offer.id;const img=card.querySelector('.offer-image');img.src=offer.imageUrl;img.alt=offer.title;img.onerror=()=>img.hidden=true;card.querySelector('.discount-badge').textContent=`-${offer.discountPercent}%`;
     const stock=card.querySelector('.stock-badge');if(offer.lowStock){stock.hidden=false;stock.textContent=`Solo ${offer.remainingStock} disponibles`}
     const category=state.publicData.categories.find(item=>item.id===offer.categoryId)||{};card.querySelector('.offer-category-icon').innerHTML=categoryIconMarkup(category.icon);card.querySelector('.offer-category-label').textContent=offer.categoryName;card.querySelector('.rating b').textContent=offer.rating.toFixed(1);card.querySelector('.rating small').textContent=`(${offer.reviewCount})`;card.querySelector('.offer-title').textContent=offer.title;card.querySelector('.offer-merchant').textContent=offer.merchantName;card.querySelector('.offer-location span:last-child').textContent=offer.districtLabel;
     const publicCashback=Number(offer.publicCashbackPercent??offer.cashbackPercent??1);const clubCashback=Number(offer.clubCashbackPercent??3);card.querySelector('.offer-tags').innerHTML=(offer.tags||[]).slice(0,2).map(tag=>`<span class="offer-tag">${escapeHtml(tag)}</span>`).join('');card.querySelector('.normal-price').textContent=`Antes ${money(offer.normalPriceCents)}`;card.querySelector('.offer-price').textContent=money(offer.publicPriceCents||offer.offerPriceCents);card.querySelector('.club-price').textContent=money(offer.clubPriceCents||offer.offerPriceCents);card.querySelector('.club-cashback-pill').textContent=`+${clubCashback}% cashback`;card.querySelector('.public-cashback-pill').textContent=`+${publicCashback}% cashback`;
-    card.querySelectorAll('[data-offer-action]').forEach(button=>button.onclick=()=>openOffer(offer.id));const favorite=card.querySelector('.favorite-button');favorite.classList.toggle('active',state.favorites.has(offer.id));favorite.onclick=()=>{state.favorites.has(offer.id)?state.favorites.delete(offer.id):state.favorites.add(offer.id);favorite.classList.toggle('active');showToast(favorite.classList.contains('active')?'Guardada en favoritos':'Eliminada de favoritos',offer.title)};hydrateIcons(card);return card;
+    card.querySelectorAll('[data-offer-action]').forEach(button=>button.onclick=()=>openOffer(offer.id));const favorite=card.querySelector('.favorite-button');favorite.classList.toggle('active',state.favorites.has(offer.id));favorite.onclick=()=>{state.favorites.has(offer.id)?state.favorites.delete(offer.id):state.favorites.add(offer.id);favorite.classList.toggle('active');if(state.favoritesOnly)renderOffers();showToast(favorite.classList.contains('active')?'Guardada en favoritos':'Eliminada de favoritos',offer.title)};hydrateIcons(card);return card;
   }
   async function openOffer(id){
     const base=state.publicData.offers.find(item=>item.id===id);const local=Object.assign({},base,{description:base.summary,includes:['Experiencia indicada en la oferta'],restrictions:['Consulta disponibilidad antes de asistir'],branches:[{name:base.districtLabel,address:'Dirección visible tras confirmar'}]});const offer=await callServer('apiGetOfferDetails',[id],local);const dialog=document.getElementById('offerDialog');
@@ -869,7 +1117,7 @@
     try{if(isStaticPreview()){showToast('Disponible próximamente','El registro de comercios todavía no está disponible.');return}const result=await callServerStrict('apiSaveMerchantOnboarding',[sessionToken(),payload,newIdempotencyKey('merchant-onboarding')]);state.merchantLoaded=false;state.merchantWorkspace=null;showToast(result.submitted?'Expediente enviado':'Borrador guardado',`Estado: ${result.status}`);await loadMerchant()}catch(error){setStatus('merchantOnboardingStatus',error.message||'No pudimos guardar el expediente.',true)}finally{setFormBusy(form,false)}
   }
   function fillSelectOptions(select,items,placeholder){select.innerHTML=`<option value="">${escapeHtml(placeholder)}</option>`+(items||[]).map(item=>`<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`).join('')}
-  function setFormValues(form,values){Object.entries(values||{}).forEach(([name,value])=>{const control=form.elements.namedItem(name);if(control&&value!==undefined&&value!==null)control.value=value})}
+  function setFormValues(form,values){Object.entries(values||{}).forEach(([name,value])=>{const control=form.elements.namedItem(name);if(control&&value!==undefined&&value!==null){control.value=value;if(control.tagName==='SELECT')syncCustomSelect(control)}})}
   function toLocalDateTime(dateValue){const value=new Date(dateValue);const local=new Date(value.getTime()-value.getTimezoneOffset()*60000);return local.toISOString().slice(0,16)}
   async function openCampaignDialog(campaignId){
     const workspace=state.merchantWorkspace||fallback.merchantWorkspace;if(!workspace||!workspace.hasMerchant)return showToast('Expediente requerido','Primero registra y valida tu comercio.');const form=document.getElementById('campaignForm');form.reset();fillSelectOptions(form.querySelector('[data-category-options]'),workspace.categories,'Selecciona una categoría');form.querySelector('[data-campaign-branches]').innerHTML=(workspace.branches||[]).map(branch=>`<label class="check-row"><input type="checkbox" name="branchIds" value="${escapeHtml(branch.id)}" checked> ${escapeHtml(branch.name)}</label>`).join('')||'<p class="form-note">No hay sedes activas.</p>';
