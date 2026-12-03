@@ -17,7 +17,7 @@ function apiGetCampaignEditor(sessionToken, campaignId) {
     if (!membership || !campaign || campaign.merchant_id !== membership.merchant_id) throw createPublicError_('CAMPAIGN_NOT_FOUND', 'No encontramos esa campaña.');
     if (['BORRADOR', 'CAMBIOS_SOLICITADOS', 'RECHAZADA'].indexOf(String(campaign.status)) < 0) throw createPublicError_('IMMUTABLE_PUBLISHED_CAMPAIGN', 'La versión publicada se consulta, pero no se edita.');
     return {
-      id: campaign.id, title: campaign.title, summary: campaign.summary, description: campaign.description,
+      id: campaign.id, title: campaign.title, summary: campaign.summary, description: campaign.description, cityId: campaign.city_id,
       categoryId: campaign.category_id, imageUrl: campaign.image_url,
       normalPriceCents: Number(campaign.normal_price_cents || 0), offerPriceCents: Number(campaign.offer_price_cents || 0), clubPriceCents: Number(campaign.club_price_cents || campaign.offer_price_cents || 0),
       inventoryTotal: Number(campaign.inventory_total || 0), lowStockThreshold: Number(campaign.low_stock_threshold || 0),
@@ -77,7 +77,8 @@ function saveCampaignDraft_(context, payload) {
     district_label: normalized.districtLabel, city_id: normalized.cityId,
     tags_json: JSON.stringify(normalized.tags), includes_json: JSON.stringify(normalized.includes),
     excludes_json: JSON.stringify(normalized.excludes), restrictions_json: JSON.stringify(normalized.restrictions),
-    commission_basis_points: Number(existing && existing.commission_basis_points || 1500),
+    commission_basis_points: TAZMANY_CONFIG.COMMERCIAL_POLICY.COMMISSION_BASIS_POINTS,
+    currency: currencyForCity_(repository, normalized.cityId).currency, pause_source: '',
     requires_booking: normalized.requiresBooking, minimum_notice_hours: normalized.minimumNoticeHours,
     customer_eligibility: normalized.customerEligibility, reservation_minutes: 10,
     review_notes: '', submitted_at: '', approved_at: existing && existing.approved_at || '',
@@ -188,9 +189,13 @@ function validateCampaignReferences_(repository, merchantId, campaign) {
   var category = repository.findById('CATEGORIES', campaign.categoryId);
   if (!category || category.status !== 'ACTIVE') throw createPublicError_('CATEGORY_UNAVAILABLE', 'Selecciona una categoría activa.');
   var branchIndex = indexById_(repository.list('BRANCHES').filter(function (item) { return item.merchant_id === merchantId && item.status === 'ACTIVE'; }));
+  var market = currencyForCity_(repository, campaign.cityId);
+  if (market.countryCode !== 'PE') throw createPublicError_('MARKET_NOT_ENABLED', 'Por ahora las ventas están disponibles en Perú.');
   campaign.branchIds.forEach(function (branchId) {
-    if (!branchIndex[branchId]) throw createPublicError_('INVALID_CAMPAIGN_BRANCH', 'Una sede seleccionada no pertenece al comercio.');
+    if (!branchIndex[branchId] || branchIndex[branchId].city_id !== campaign.cityId) throw createPublicError_('INVALID_CAMPAIGN_BRANCH', 'Selecciona sedes de tu comercio en la ciudad de la oferta.');
   });
+  var districts = indexById_(repository.list('DISTRICTS'));
+  campaign.districtLabel = campaign.branchIds.map(function(id){ var district = districts[branchIndex[id].district_id]; return district ? district.name : ''; }).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i;}).join(' · ') || market.cityName;
 }
 
 function saveCampaignOptions_(repository, campaignId, options, now) {

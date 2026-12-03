@@ -82,6 +82,7 @@ function reviewMerchant_(context, merchantId, decision, reason) {
   merchant.status = normalizedDecision === 'SUSPEND' ? 'SUSPENDED' : 'ACTIVE';
   merchant.version = Number(merchant.version || 0) + 1;
   repository.upsert('MERCHANTS', [merchant]);
+  invalidatePublicCatalog_(repository);
   repository.upsert('MERCHANT_STATUS_HISTORY', [{
     id: Utilities.getUuid(), merchant_id: merchant.id, previous_status: previousStatus, new_status: merchant.onboarding_status,
     reason: notes || 'Expediente aprobado por Tazmany', actor_user_id: context.user.id,
@@ -102,6 +103,8 @@ function reviewCampaign_(context, campaignId, decision, reason) {
   var now = nowIso_();
   var previousStatus = String(campaign.status);
   if (normalizedDecision === 'APPROVE') {
+    var merchant = repository.findById('MERCHANTS', campaign.merchant_id);
+    if (!merchant || merchant.status !== 'ACTIVE' || ['APROBADO','ACTIVO'].indexOf(String(merchant.onboarding_status)) < 0) throw createPublicError_('MERCHANT_NOT_APPROVED','El comercio debe estar aprobado y activo.');
     var versions = repository.list('CAMPAIGN_VERSIONS').filter(function (item) { return item.campaign_id === campaign.id && item.status === 'SUBMITTED'; });
     versions.sort(function (a, b) { return Number(b.version_number || 0) - Number(a.version_number || 0); });
     if (!versions.length) throw createPublicError_('CAMPAIGN_VERSION_REQUIRED', 'La campaña no tiene una versión enviada.');
@@ -117,6 +120,7 @@ function reviewCampaign_(context, campaignId, decision, reason) {
     campaign.approved_by = context.user.id;
     campaign.published_version_id = versionRecord.id;
     campaign.review_notes = '';
+    campaign.pause_source = '';
   } else if (normalizedDecision === 'REQUEST_CHANGES') {
     campaign.status = 'CAMBIOS_SOLICITADOS';
     campaign.review_notes = notes;
@@ -125,13 +129,13 @@ function reviewCampaign_(context, campaignId, decision, reason) {
     campaign.review_notes = notes;
   } else {
     campaign.status = 'PAUSADA';
+    campaign.pause_source = 'ADMIN';
     campaign.review_notes = notes;
   }
   campaign.updated_at = now;
   campaign.version = Number(campaign.version || 0) + 1;
   repository.upsert('CAMPAIGNS', [campaign]);
-  CacheService.getScriptCache().remove('public-bootstrap-v2-all');
-  CacheService.getScriptCache().remove('public-bootstrap-v2-' + String(campaign.city_id || 'city-lima'));
+  invalidatePublicCatalog_(repository);
   appendAuditEvent_({ actor_user_id: context.user.id, action: 'CAMPAIGN_REVIEW_' + normalizedDecision, entity_type: 'CAMPAIGN', entity_id: campaign.id, metadata_json: JSON.stringify({ previousStatus: previousStatus, newStatus: campaign.status, reason: notes, publishedVersionId: campaign.published_version_id || '' }) });
   return { id: campaign.id, status: campaign.status, reviewedAt: now, publishedVersionId: campaign.published_version_id || '' };
 }

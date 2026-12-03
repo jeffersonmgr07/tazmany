@@ -42,6 +42,10 @@ function createOrderReservation_(context, request) {
   if (!campaign || String(campaign.status) !== 'ACTIVA') {
     throw createPublicError_('OFFER_NOT_PURCHASABLE', 'Esta oferta no está disponible para reservar en este momento.');
   }
+  var merchant=repository.findById('MERCHANTS',campaign.merchant_id);
+  if (!merchant || merchant.status !== 'ACTIVE' || ['APROBADO','ACTIVO'].indexOf(String(merchant.onboarding_status)) < 0) throw createPublicError_('MERCHANT_NOT_APPROVED','El comercio no está disponible.');
+  var market=currencyForCity_(repository,campaign.city_id || TAZMANY_CONFIG.DEFAULT_CITY_ID);
+  if(market.countryCode !== 'PE' || market.currency !== 'PEN') throw createPublicError_('MARKET_NOT_ENABLED','Este mercado aún no admite compras.');
   var nowMs = Date.now();
   if (campaign.sales_start_at && new Date(campaign.sales_start_at).getTime() > nowMs) {
     throw createPublicError_('OFFER_NOT_STARTED', 'La venta de esta oferta todavía no comienza.');
@@ -100,6 +104,9 @@ function createOrderReservation_(context, request) {
     title: campaign.title,
     optionName: option.name,
     merchantId: campaign.merchant_id,
+    currency: market.currency,
+    commissionBasisPoints: Number(campaign.commission_basis_points || TAZMANY_CONFIG.COMMERCIAL_POLICY.COMMISSION_BASIS_POINTS),
+    cashbackValidityDays: TAZMANY_CONFIG.COMMERCIAL_POLICY.CASHBACK_VALIDITY_DAYS,
     priceTier: priceTier,
     unitPriceCents: unitPrice,
     cashbackBasisPoints: cashbackBasisPoints,
@@ -112,7 +119,7 @@ function createOrderReservation_(context, request) {
   };
 
   repository.upsert('ORDERS', [{
-    id: orderId, order_number: orderNumber, customer_user_id: context.user.id, currency: TAZMANY_CONFIG.CURRENCY,
+    id: orderId, order_number: orderNumber, customer_user_id: context.user.id, currency: market.currency,
     subtotal_cents: total, discount_cents: 0, cashback_used_cents: 0, total_cents: total,
     payment_status: 'PENDING', reservation_expires_at: expiresAt, price_tier: priceTier,
     cashback_basis_points: cashbackBasisPoints, source: 'WEB', created_at: now, updated_at: now,
@@ -137,7 +144,7 @@ function createOrderReservation_(context, request) {
   invalidateCustomerDashboardCache_(context.user.id);
   return {
     orderId: orderId, orderNumber: orderNumber, reservationId: reservationId, campaignId: campaign.id,
-    optionId: option.id, quantity: request.quantity, currency: TAZMANY_CONFIG.CURRENCY,
+    optionId: option.id, quantity: request.quantity, currency: market.currency,
     unitPriceCents: unitPrice, totalCents: total, priceTier: priceTier,
     cashbackBasisPoints: cashbackBasisPoints, cashbackExpectedCents: cashbackExpected,
     reservationExpiresAt: expiresAt, paymentEnabled: false, status: 'PENDING_PAYMENT'

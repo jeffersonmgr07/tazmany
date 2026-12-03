@@ -1,4 +1,7 @@
 const ALLOWED_ACTIONS = new Set([
+  'apiGetCityPreferences',
+  'apiSaveCityPreferences',
+  'apiSetMerchantCampaignState',
   'apiGetPublicBootstrap',
   'apiGetOfferDetails',
   'apiSubscribeToOffers',

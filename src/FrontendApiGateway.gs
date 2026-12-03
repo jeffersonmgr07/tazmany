@@ -1,4 +1,7 @@
 var TAZMANY_FRONTEND_API_ACTIONS_ = Object.freeze({
+  apiGetCityPreferences: routeFrontendApi_(1,1,function(args){return apiGetCityPreferences(args[0]);}),
+  apiSaveCityPreferences: routeFrontendApi_(3,3,function(args){return apiSaveCityPreferences(args[0],args[1],args[2]);}),
+  apiSetMerchantCampaignState: routeFrontendApi_(4,4,function(args){return apiSetMerchantCampaignState(args[0],args[1],args[2],args[3]);}),
   apiGetPublicBootstrap: routeFrontendApi_(0, 1, function (args) { return apiGetPublicBootstrap(args[0] || ''); }),
   apiGetOfferDetails: routeFrontendApi_(1, 1, function (args) { return apiGetOfferDetails(args[0]); }),
   apiSubscribeToOffers: routeFrontendApi_(2, 2, function (args) { return apiSubscribeToOffers(args[0], args[1]); }),
