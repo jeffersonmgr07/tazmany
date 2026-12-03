@@ -9,6 +9,7 @@
   <form id="locationForm" class="discovery-form">
     <label class="location-field"><span>País</span><select id="locationCountry" name="countryCode" required></select></label>
     <label class="location-field location-city-field"><span>Ciudad</span><select id="locationCity" name="cityId" required></select></label>
+    <fieldset class="preferred-cities"><legend>Otras ciudades de interés</legend><div id="preferredCityOptions"></div><small>Verás primero tus ciudades favoritas y luego las demás ofertas de tu país.</small></fieldset>
     <button class="button button-primary button-block location-continue" type="submit">Continuar</button>
     <button class="location-suggest" id="suggestLocationButton" type="button"><span class="icon icon-sm" data-icon="compass"></span> Usar mi ubicación actual</button>
     <small id="locationStatus" class="form-status" aria-live="polite"></small>
