@@ -13,7 +13,7 @@ async function downloadDocument(path){const blob=checked(await client.storage.fr
 async function uploadDocument(p){const w=await merchant('workspace');if(!w.hasMerchant)fail({message:'INVALID_MERCHANT_STATE'});const mime={'application/pdf':'pdf','image/png':'png','image/jpeg':'jpg'};if(!mime[p.mimeType])fail({message:'INVALID_DOCUMENT'});const data=await fetch(p.dataBase64).then(r=>r.blob());if(!data.size||data.size>5242880||data.type!==p.mimeType)fail({message:'INVALID_DOCUMENT'});const path=w.merchant.id+'/'+crypto.randomUUID()+'.'+mime[p.mimeType];checked(await client.storage.from('merchant-documents').upload(path,data,{contentType:p.mimeType,cacheControl:'0',upsert:false}));return merchant('register_document',{path,documentType:p.documentType,fileName:p.fileName});}
 async function session(){const d=checked(await client.auth.getSession());if(!d.session)return null;return {...await account('session'),sessionToken:'supabase-preview-session'};}
 function callback(view){const u=new URL(location.pathname,location.origin);if(['merchant','customer','admin'].includes(view))u.searchParams.set('view',view);return u.href;}
-async function google(view){checked(await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:callback(view)}}));}
+async function google(view,options={}){const data=checked(await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:callback(view),skipBrowserRedirect:!!options.popup,queryParams:options.email?{login_hint:options.email,prompt:'select_account'}:{}}}));return data.url;}
 async function call(name,args=[]){
 switch(name){
 case 'apiGetSandboxCheckoutConfig':return checked(await client.rpc('tazmany_checkout_test',{action:'config',payload:{}}));
