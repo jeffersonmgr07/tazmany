@@ -1,0 +1,3 @@
+# Registro comercial: categorías y documentos
+
+16 categorías comerciales con iconos. Web opcional: añade HTTPS automáticamente, se valida en el primer paso. Guardado interno al avanzar; sin botón obligatorio de borrador. Lista de requisitos y estado legible; envío bloqueado mientras falten archivos obligatorios. El servidor verifica existencia en Storage y estado de revisión. Se conservan expediente y documentos existentes. Licencia municipal opcional cuando corresponda; jurídica requiere RUC y constitución, natural RUC y ambas caras de identidad. Sin pagos. Pendiente prueba de navegador. No se verifica disponibilidad de la URL; se presupone HTTPS. No incluye promociones como categorías.
