@@ -31,6 +31,7 @@ case 'apiSaveCityPreferences':return account('save_preferences',args[1]);
 case 'apiGetRegistrationCatalog':return checked(await client.rpc('tazmany_registration_catalog'));
 case 'apiGetMerchantWorkspace':{const w=await merchant('workspace');return {...w,geography:checked(await client.rpc('tazmany_geo_catalog'))};}
 case 'apiSaveMerchantOnboarding':return merchant('save',args[1]);
+case 'apiSaveMerchantBank':return merchant('save_bank',{bankAccount:args[1]});
 case 'apiUploadMerchantDocument':return uploadDocument(args[1]);
 case 'apiGetMerchantDashboard':{const d=await merchant('dashboard');return {...d,campaigns:await campaign('list')}}
 case 'apiGetCampaignEditor':return campaign('editor',{id:args[1]});
