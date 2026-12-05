@@ -13,12 +13,11 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 Deno.serve(async(req:Request)=>{
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(req.method!=='POST'||req.headers.get('origin')!==origin)return json({error:'FORBIDDEN'},403);
- if(!enabled)return json({error:'SANDBOX_NOT_CONFIGURED'},503);
  const authorization=req.headers.get('authorization')||'';
  if(!authorization.startsWith('Bearer '))return json({error:'AUTH_REQUIRED'},401);
  try{
   const raw=await req.text();if(raw.length>2000)return json({error:'INVALID_PAYLOAD'},400);
-  const p=JSON.parse(raw);if(!uuid.test(p.campaignId)||!uuid.test(p.requestId)||!Number.isInteger(p.quantity)||p.quantity<1||p.quantity>10)return json({error:'INVALID_PAYLOAD'},400);
+  const p=JSON.parse(raw);if(p.action==='readiness'){const config=await rpc('tazmany_checkout_test',{action:'config',payload:{}},authorization.slice(7),anon);return json({isTest:true,databaseEnabled:config.sandboxEnabled,environmentEnabled:Deno.env.get('MP_SANDBOX_ENABLED')==='true',testTokenConfigured:token.startsWith('TEST-'),webhookSecretConfigured:webhookSecret.length>=16,ready:enabled&&config.sandboxEnabled});}if(!enabled)return json({error:'SANDBOX_NOT_CONFIGURED'},503);if(!uuid.test(p.campaignId)||!uuid.test(p.requestId)||!Number.isInteger(p.quantity)||p.quantity<1||p.quantity>10)return json({error:'INVALID_PAYLOAD'},400);
   const ord=await rpc('tazmany_checkout_test',{action:'reserve',payload:{campaignId:p.campaignId,requestId:p.requestId,quantity:p.quantity}},authorization.slice(7),anon);
   if(!ord.created)return json({orderId:ord.id,checkoutUrl:ord.checkoutUrl,expiresAt:ord.expiresAt,isTest:true});
   const returnUrl=origin+'/supabase-preview.html?view=customer&testOrder='+encodeURIComponent(ord.id);
