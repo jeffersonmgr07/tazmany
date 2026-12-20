@@ -43,7 +43,7 @@ test('relay forwards only the allowlisted action and keeps the shared secret ser
     });
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://tazmany.com');
-    assert.equal(forwarded.url, 'https://script.google.com/macros/s/example/exec/api');
+    assert.equal(forwarded.url, 'https://script.google.com/macros/s/example/exec');
     assert.equal(forwarded.body.action, 'apiGetPublicBootstrap');
     assert.equal(forwarded.body.relaySecret, 's'.repeat(64));
     assert.equal(forwarded.body.origin, 'https://tazmany.com');
