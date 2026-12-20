@@ -7,7 +7,7 @@ supabase-preview.html deben coincidir. El adaptador se carga con la versión s11
 
 1. Confirmar en Supabase que el proyecto de pruebas corresponde al origen configurado y tiene
    aplicadas las migraciones hasta 20261205015846. Verificar una copia de respaldo.
-2. Aplicar una sola vez supabase/migrations/20261220233500_s11_operations.sql antes de publicar.
+2. En Tazmany Project ya está registrada la versión 20261220235904. En un entorno nuevo aplicar una sola vez supabase/migrations/20261220235904_s11_operations.sql antes de publicar.
    Ejecutar supabase/tests/s11.sql en el entorno de prueba. Verifica privilegios y consentimiento
    con transacción revertida. Detener la publicación si falla alguna comprobación.
 3. Con Node 20 o superior ejecutar npm run verify. El sitio se valida y copia desde la raíz
