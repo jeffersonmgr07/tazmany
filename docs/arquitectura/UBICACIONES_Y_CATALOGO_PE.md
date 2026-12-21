@@ -27,7 +27,21 @@ Actualización del 20 de diciembre de 2026 (Lima). Esta entrega amplía S11. La 
 - [PachaEats / Jijunas.html](https://github.com/jeffersonmgr07/PachaEats/blob/19a186268b8c20202ada0b0b2f971212df45bbd1/Jijunas.html)
 - [PachaEats / PachaWok.html](https://github.com/jeffersonmgr07/PachaEats/blob/19a186268b8c20202ada0b0b2f971212df45bbd1/PachaWok.html)
 
-## Tarifario publicado
+## Portada y precios en soles
+
+El carrusel cambia cada 5,5 segundos. Las flechas permiten recorrerlo y el botón de pausa detiene la rotación. Cada foto abre la ficha correspondiente. Si una publicación se retira, se omite en la siguiente actualización del catálogo. Las imágenes de viaje proceden de Latam Expeditions y la foto de alitas fue proporcionada por el responsable del proyecto.
+
+| Orden | Oferta | Tarifa descontada de origen | Precio en portada y ficha |
+|---|---|---:|---:|
+| 1 | Guatapé y Medellín · 6 días | USD 476.10 | S/ 1,649.90 por persona |
+| 2 | Jijunas · Alitas BBQ con papas | S/ 22.41 | S/ 21.90 por porción |
+| 3 | Iguazú y Buenos Aires · 5 días | USD 801.00 | S/ 2,779.90 por persona |
+
+Las 20 tarifas editoriales en USD se convierten al [tipo de venta SUNAT del 20 de diciembre de 2026](https://chequea.pe/tipo-de-cambio-sunat/2026/diciembre/) de S/ 3.478 por dólar. La tarifa regular se muestra al céntimo. El importe con descuento baja hasta la primera terminación 9.90. En soles solo se ajustan las alitas BBQ a la terminación .90. El descuento se calcula sobre los precios visibles y se muestra al entero más cercano.
+
+La cotización es fija. Al actualizarla en assets/hero/slider.js, cambiar también la versión de publicCacheKey en ambas páginas, actualizar pruebas y verificar el tarifario. Las tarifas base en Supabase se conservan. Los importes de compra de campañas y las pruebas de S/ 3 quedan fuera de esta conversión.
+
+## Tarifario de origen antes de la conversión y del redondeo
 
 | Marca | Producto | Moneda | Base | Tazmany |
 |---|---|---|---:|---:|
