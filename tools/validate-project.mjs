@@ -4,6 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 export const resources = [
+  'assets/hero/slider.js','assets/hero/slider.css','assets/hero/guatape.jpg','assets/hero/jijunas.webp','assets/hero/iguazu.jpg',
   'assets/location/LICENSE.txt','assets/location/peru.js','assets/location/countries.js','assets/location/picker.js',
   ...'pe co cl mx ar ec bo br ve sr gf gy pa pr'.split(' ').map(code=>'assets/location/flags/'+code+'.svg'),
   'index.html', 'supabase-preview.html', 'supabase-preview-adapter.js',
