@@ -4,6 +4,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 export const resources = [
+  'assets/location/LICENSE.txt','assets/location/peru.js','assets/location/countries.js','assets/location/picker.js',
+  ...'pe co cl mx ar ec bo br ve sr gf gy pa pr'.split(' ').map(code=>'assets/location/flags/'+code+'.svg'),
   'index.html', 'supabase-preview.html', 'supabase-preview-adapter.js',
   'admin/index.html', 'negocios/index.html', 'privacidad.html', 'terminos.html',
   'assets/legal.css', 'assets/brand/tazmany-logo.png', 'assets/brand/tazmany-isotipo.png',

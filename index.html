@@ -14,7 +14,10 @@
     <meta name="robots" content="noindex,nofollow">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <script src="assets/vendor/qrcode-generator-2.0.4.js"></script>
-    <script src="supabase-preview-adapter.js?v=s11-operations"></script>
+    <script src="assets/location/peru.js"></script>
+    <script src="assets/location/countries.js"></script>
+    <script src="assets/location/picker.js?v=12"></script>
+    <script src="supabase-preview-adapter.js?v=s12-catalog"></script>
     <style>
   :root{--logo-navy:#0A264E;--logo-coral:#FD653A;--navy:#000000;--navy-deep:#000000;--yellow:#DCFF27;--yellow-dark:#B9D900;--coral:var(--yellow);--coral-dark:var(--yellow-dark);--amber:#A8C600;--amber-text:#465400;--charcoal:#252525;--black:#111111;--cream:#F5FFD0;--warm-50:#FCFFF4;--warm-100:#EEFFAE;--navy-50:#F0F0F0;--white:#fff;--gray-50:#F5F5F5;--gray-100:#EEEEEE;--gray-200:#E3E3E3;--gray-400:#737373;--gray-600:#555555;--success:#178A55;--warning:#914900;--error:#C73939;--shadow-sm:0 4px 14px rgba(0,0,0,.08);--shadow-md:0 16px 40px rgba(0,0,0,.13);--shadow-lg:0 28px 70px rgba(0,0,0,.18);--radius-sm:12px;--radius-md:18px;--radius-lg:28px;--container:min(1180px,calc(100% - 40px));font-family:'Inter',system-ui,sans-serif;color:var(--black);background:var(--white);font-synthesis:none}
   *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--white);color:var(--black);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.container{width:var(--container);margin-inline:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.view[hidden]{display:none!important}
@@ -449,7 +452,42 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
 #googleButton .google-signin-btn:disabled{opacity:.65;cursor:wait}
 #googleButton .google-signin-btn svg{width:18px;height:18px;flex:0 0 18px}
 #authDialog[data-merchant-confirm="true"] .auth-legal{line-height:1.5}
-</style><style>#merchantOnboardingForm .merchant-doc-checklist{display:grid;gap:8px;margin:12px 0}#merchantOnboardingForm .merchant-doc-check{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 8px;border-bottom:1px solid #e4e4e4;font-size:13px}#merchantOnboardingForm .merchant-doc-check small{font-size:11px;color:#555;text-align:right}#merchantOnboardingForm .merchant-doc-progress{background:#f3f3f3;color:#333;border-radius:10px;padding:12px;font-size:13px;line-height:1.5}#merchantOnboardingForm .merchant-doc-progress.complete{background:#ecf8d5;color:#324500}#merchantOnboardingForm button:disabled{opacity:.5;cursor:not-allowed}</style><style>.offer-commercial-contact{margin:14px 0;padding:14px;border:1px solid #e5e5e5;border-radius:14px}.offer-commercial-contact h3{margin:0 0 6px}.offer-commercial-contact p{font-size:12px;color:#555;margin:0 0 10px}#dialogContactLinks{display:grid;gap:8px}.offer-contact-link{display:flex;gap:12px;justify-content:space-between;align-items:center;border:1px solid #ddd;border-radius:9px;padding:10px 12px;text-decoration:none;color:#161616;font-size:13px;overflow-wrap:anywhere}.offer-contact-link:hover{border-color:#8da300;background:#f7fbdc}.offer-contact-link span{text-align:right;min-width:0}</style><style>body[data-portal="merchant"] .header-actions,body[data-portal="admin"] .header-actions{margin-left:auto!important;flex:none}body[data-portal="merchant"] .header-main,body[data-portal="admin"] .header-main{justify-content:space-between}#merchantOnboardingForm [data-bank-fields][hidden]{display:none!important}#merchantBankForm #merchantBankStatus{font-size:13px;color:#a12424}</style></head>
+</style><style>#merchantOnboardingForm .merchant-doc-checklist{display:grid;gap:8px;margin:12px 0}#merchantOnboardingForm .merchant-doc-check{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 8px;border-bottom:1px solid #e4e4e4;font-size:13px}#merchantOnboardingForm .merchant-doc-check small{font-size:11px;color:#555;text-align:right}#merchantOnboardingForm .merchant-doc-progress{background:#f3f3f3;color:#333;border-radius:10px;padding:12px;font-size:13px;line-height:1.5}#merchantOnboardingForm .merchant-doc-progress.complete{background:#ecf8d5;color:#324500}#merchantOnboardingForm button:disabled{opacity:.5;cursor:not-allowed}</style><style>.offer-commercial-contact{margin:14px 0;padding:14px;border:1px solid #e5e5e5;border-radius:14px}.offer-commercial-contact h3{margin:0 0 6px}.offer-commercial-contact p{font-size:12px;color:#555;margin:0 0 10px}#dialogContactLinks{display:grid;gap:8px}.offer-contact-link{display:flex;gap:12px;justify-content:space-between;align-items:center;border:1px solid #ddd;border-radius:9px;padding:10px 12px;text-decoration:none;color:#161616;font-size:13px;overflow-wrap:anywhere}.offer-contact-link:hover{border-color:#8da300;background:#f7fbdc}.offer-contact-link span{text-align:right;min-width:0}</style><style>body[data-portal="merchant"] .header-actions,body[data-portal="admin"] .header-actions{margin-left:auto!important;flex:none}body[data-portal="merchant"] .header-main,body[data-portal="admin"] .header-main{justify-content:space-between}#merchantOnboardingForm [data-bank-fields][hidden]{display:none!important}#merchantBankForm #merchantBankStatus{font-size:13px;color:#a12424}</style><style>
+.location-dialog{overflow-y:auto;overscroll-behavior:contain}
+.location-dialog .geo-grid{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+.location-dialog .location-field{display:grid;grid-template-columns:minmax(0,1fr);font-size:13px;font-weight:650}
+.location-dialog .taz-select-trigger{background:white;min-height:46px}
+.location-dialog .taz-select-list{max-height:min(210px,32dvh)}
+.location-dialog .taz-select-value,.location-dialog .taz-select-option{display:flex;align-items:center;gap:9px}
+.location-dialog .taz-select-value img,.location-dialog .taz-select-option img,#futureFlag{border-radius:3px;box-shadow:0 0 0 1px #0002;flex:none}
+#futureFlag{margin:0 auto 18px}
+#futureDialog{max-width:430px;text-align:center}
+#interestTitle{margin:20px auto 8px}
+#selectedInterests{display:flex;flex-wrap:wrap;gap:7px;max-height:105px;overflow:auto}
+#selectedInterests:empty,#interestResults:empty,#interestStatus:empty{display:none}
+#selectedInterests button{border:1px solid #bdce7f;background:#f6fbdc;padding:8px 12px;border-radius:22px;font-size:12px}
+#addInterests,#interestSearch{border:1px solid #cdd3bd;border-radius:13px;min-height:45px;padding:10px 13px;background:white;font:600 13px Inter,sans-serif;color:#192016}
+#addInterests:hover,#interestResults button:hover{background:#f4facf}
+#interestResults{max-height:132px;overflow:auto;font-size:13px}
+#interestResults button{display:block;width:100%;text-align:left;padding:10px 8px;border:0;border-bottom:1px solid #e1e3dd;background:#fff}
+#interestDialog .geo-grid{margin-bottom:12px}
+#interestDialog .taz-select-list{max-height:150px}
+#interestDialog .geo-grid label:nth-child(n+3) .taz-select-list{top:auto;bottom:100%}
+#offerGrid .editorial .rating,#offerGrid .editorial .public-cashback-pill,#offerGrid .editorial .club-card-price,.editorial .dialog-club-price{display:none!important}
+#offerGrid .editorial .public-card-price{display:flex;flex-wrap:wrap;background:#f3facd;padding:9px 11px;border-radius:12px;align-items:center;justify-content:space-between;gap:4px}
+#offerGrid .editorial .offer-price{color:#111;font-size:18px;font-weight:800}
+#offerGrid .editorial .public-price-label{display:block;font-size:11px}
+.editorial .dialog-pricing{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editorial .image-fallback{font:700 17px Inter,sans-serif;letter-spacing:.02em;background:linear-gradient(125deg,#152f38,#316654);color:#fff;text-align:center}
+@media(max-width:540px){
+ .location-dialog .geo-grid{grid-template-columns:1fr;gap:9px}
+ .location-dialog .taz-select-trigger{min-height:40px}
+ .location-dialog .geo-grid label:nth-child(n+3) .taz-select-list{top:auto;bottom:100%}
+ .location-dialog .location-brand{margin-bottom:7px}
+ .location-dialog>p{margin-bottom:12px}
+ .location-dialog .discovery-form{gap:10px}
+}
+</style></head>
   <body><div style="background:#111;color:#fff;padding:8px 16px;text-align:center;font-size:12px">ENTORNO DE PRUEBAS SUPABASE · Sin pagos reales · <a href="/" style="text-decoration:underline;color:#DCFF27">Ir a la web actual</a></div>
     <script>
       window.TAZMANY_CONFIG = {"appName":"Tazmany","version":"0.4.0","environment":"supabase-sandbox","logoUrl":"assets/brand/tazmany-logo.png?v=0.4.0","apiBaseUrl":"https://uwxaqhvnqhiaaeujkgqm.supabase.co","isStaticPreview":false,"features":{"merchantAcquisitionPublic":false,"checkoutEnabled":false,"clubBillingEnabled":false,"internalNoticesVisible":false},"commerce":{"orderReservationsEnabled":false,"paymentsEnabled":false,"reservationMinutes":10},"auth":{"googleClientId":"","googleEnabled":false,"otpEnabled":false,"termsVersion":"2026-08-27","privacyVersion":"2026-08-27"}};
@@ -834,13 +872,30 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
   <h2 id="locationDialogTitle">Selecciona tu ubicación</h2>
   <p>Descubre las mejores ofertas cerca de ti.</p>
   <form id="locationForm" class="discovery-form">
-    <label class="location-field"><span>País</span><select id="locationCountry" name="countryCode" required></select></label>
-    <label class="location-field location-city-field"><span>Ciudad</span><select id="locationCity" name="cityId" required></select></label>
-    <fieldset class="preferred-cities"><legend>Otras ciudades de interés</legend><div id="preferredCityOptions"></div><small>Verás primero tus ciudades favoritas y luego las demás ofertas de tu país.</small></fieldset>
+<div class="geo-grid"><label class="location-field"><span>País</span><select id="locationCountry" aria-label="País" required></select></label><label class="location-field"><span>Departamento</span><select id="locationRegion" aria-label="Departamento" required></select></label><label class="location-field"><span>Provincia</span><select id="locationCity" aria-label="Provincia" required></select></label><label class="location-field"><span>Ciudad / Distrito</span><select id="locationDistrict" aria-label="Ciudad / Distrito" required></select></label></div>
+    <div id="selectedInterests" aria-live="polite"></div>
+    <button type="button" id="addInterests">＋ Agregar otras ciudades de interés</button>
     <button class="button button-primary button-block location-continue" type="submit">Continuar</button>
     <button class="location-suggest" id="suggestLocationButton" type="button"><span class="icon icon-sm" data-icon="compass"></span> Usar mi ubicación actual</button>
     <small id="locationStatus" class="form-status" aria-live="polite"></small>
   </form>
+</dialog>
+<dialog id="interestDialog" class="discovery-dialog location-dialog" aria-labelledby="interestTitle">
+ <button type="button" class="dialog-close icon-button" data-close-dialog aria-label="Volver">×</button>
+ <h2 id="interestTitle">Agregar una ubicación</h2>
+ <p>Busca por nombre o elige la ubicación paso a paso.</p>
+ <form class="discovery-form" id="interestForm">
+  <input id="interestSearch" aria-label="Buscar ciudad o distrito" type="search" placeholder="Buscar ciudad o distrito" autocomplete="off">
+  <div id="interestResults" aria-live="polite"></div>
+  <div class="geo-grid"><label class="location-field"><span>País</span><select id="interestCountry" aria-label="País" required></select></label><label class="location-field"><span>Departamento</span><select id="interestRegion" aria-label="Departamento" required></select></label><label class="location-field"><span>Provincia</span><select id="interestCity" aria-label="Provincia" required></select></label><label class="location-field"><span>Ciudad / Distrito</span><select id="interestDistrict" aria-label="Ciudad / Distrito" required></select></label></div>
+  <small id="interestStatus" aria-live="polite"></small>
+  <button class="button button-primary location-continue" type="submit">Agregar a mis intereses</button>
+ </form>
+</dialog>
+<dialog id="futureDialog" class="discovery-dialog location-dialog" aria-labelledby="futureTitle">
+ <img id="futureFlag" width="64" height="48" alt="">
+ <h2 id="futureTitle"></h2><p id="futureText"></p>
+ <button class="button button-primary location-continue button-block" data-close-dialog type="button">Seguir en Perú</button>
 </dialog>
 
 <dialog class="discovery-dialog subscriber-dialog" id="subscriberDialog" aria-labelledby="subscriberDialogTitle">
@@ -990,8 +1045,7 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     document.getElementById('newsletterForm').addEventListener('submit',event=>submitMarketingSubscription(event,'FOOTER'));
     document.getElementById('subscriberForm').addEventListener('submit',event=>submitMarketingSubscription(event,'WEB_MODAL'));
     document.getElementById('locationForm').addEventListener('submit',saveLocationSelection);
-    document.getElementById('locationCountry').addEventListener('change',()=>{populateLocationCities();syncCustomSelects()});
-    document.getElementById('locationCity').addEventListener('change',()=>renderPreferredCityOptions());
+    locationPicker=TazmanyLocation.attach(syncCustomSelect);
     document.getElementById('suggestLocationButton').addEventListener('click',suggestNearestCity);
     window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();navigate('home');document.getElementById(window.matchMedia('(max-width:800px)').matches?'mobileSearchInput':'topSearchInput').focus()}});
   }
@@ -1010,9 +1064,15 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
   function syncCustomSelects(){document.querySelectorAll('select:not([multiple])').forEach(syncCustomSelect);if(openedSelect&&!openedSelect.wrap.isConnected)closeCustomSelect(openedSelect)}
   function selectLabel(select,option,full=false){
     if(!option)return 'Seleccionar';
-    if(select.id==='locationCountry')return phoneFlag(option.value)+' '+option.textContent;
+
     if(full&&(select.id==='profilePhoneCountry'||select.dataset.merchantPhoneCountry)&&option.title)return option.textContent+' · '+option.title;
     return option.textContent;
+  }
+  function flagLabel(node,select,option){
+    if(!option||!['locationCountry','interestCountry'].includes(select.id))return;
+    if(node.dataset.flag===option.value&&node.querySelector('img'))return;
+    const img=new Image(24,18);img.src=TazmanyLocation.flag(option.value);img.alt='';
+    node.dataset.flag=option.value;node.prepend(img);
   }
   function syncCustomSelect(select){
     if(!select||select.multiple)return;
@@ -1038,7 +1098,7 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
       select.addEventListener('invalid',event=>{event.preventDefault();trigger.setAttribute('aria-invalid','true');trigger.focus()});
     }
     const option=select.options[select.selectedIndex];const label=selectLabel(select,option);
-    if(entry.value.textContent!==label)entry.value.textContent=label;
+    if(entry.value.textContent!==label)entry.value.textContent=label;flagLabel(entry.value,select,option);
     const disabled=select.disabled||select.options.length===0;if(entry.trigger.disabled!==disabled)entry.trigger.disabled=disabled;
     if(select.required&&!entry.trigger.hasAttribute('aria-required'))entry.trigger.setAttribute('aria-required','true');
     if(select.validity.valid&&entry.trigger.hasAttribute('aria-invalid'))entry.trigger.removeAttribute('aria-invalid');
@@ -1050,7 +1110,7 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     const fragment=document.createDocumentFragment();
     Array.from(entry.select.options).forEach((option,index)=>{
       if(option.hidden)return;const item=document.createElement('div');item.id=entry.list.id+'-'+index;item.className='taz-select-option';item.dataset.optionIndex=String(index);item.setAttribute('role','option');item.setAttribute('aria-selected',String(index===entry.select.selectedIndex));if(option.disabled)item.setAttribute('aria-disabled','true');
-      item.textContent=selectLabel(entry.select,option,true);fragment.append(item);
+      item.textContent=selectLabel(entry.select,option,true);flagLabel(item,entry.select,option);fragment.append(item);
     });
     entry.list.replaceChildren(fragment);
   }
@@ -1120,7 +1180,7 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     let payload;try{payload=await response.json()}catch(error){throw{code:'INVALID_SERVER_RESPONSE',message:'El servidor devolvió una respuesta inválida.'}}
     if(!response.ok)throw payload&&payload.error||{code:'SERVER_ERROR',message:'No pudimos completar la solicitud.'};return payload;
   }
-  function publicCacheKey(cityId){return `tazmany_sb_public_catalog_v3:${cityId||'all'}`}
+  function publicCacheKey(cityId){return `tazmany_sb_public_catalog_s12:${cityId||'all'}`}
   function hydrateCachedPublicData(){try{const cityId='';const stored=JSON.parse(localStorage.getItem(publicCacheKey(cityId))||'null');if(!stored||!stored.data||Date.now()-Number(stored.savedAt||0)>PUBLIC_CACHE_TTL_MS)return false;state.publicData=stored.data;state.publicCacheRendered=true;const remoteUrl=window.TAZMANY_CONFIG&&window.TAZMANY_CONFIG.apiBaseUrl||'';if(state.publicData.config)window.TAZMANY_CONFIG=Object.assign({},window.TAZMANY_CONFIG,state.publicData.config,{apiBaseUrl:remoteUrl,isStaticPreview:!remoteUrl&&!hasAppsScriptBridge()});syncLocationLabels();renderClubPlan();renderCategories();renderOffers();renderMerchants();return true}catch(error){return false}}
   function cachePublicData(cityId,data){try{localStorage.setItem(publicCacheKey(cityId),JSON.stringify({savedAt:Date.now(),data:{...data,offers:(data.offers||[]).filter(o=>!o.sandboxOnly)}}))}catch(error){}}
   async function loadPublicData(options={}){
@@ -1137,29 +1197,42 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
   }
   function readStoredLocation(){try{return JSON.parse(localStorage.getItem('tazmany_sb_preview_location')||'null')}catch(error){return null}}
   function filterFallbackByCity(data,cityId){if(!cityId)return data;return Object.assign({},data,{offers:data.offers.filter(offer=>(offer.cityId||'city-lima')===cityId),selectedCityId:cityId})}
-  function currentCity(){const cities=state.publicData&&state.publicData.cities||fallback.cities;return cities.find(city=>city.id===(state.location&&state.location.cityId))||cities[0]}
-  function syncLocationLabels(){const city=currentCity();const name=city&&city.name||'Lima';document.querySelectorAll('[data-selected-city]').forEach(node=>node.textContent=name);const desktop=document.getElementById('selectedCityLabel');if(desktop)desktop.textContent=name}
+  function currentCity(){const cities=state.publicData&&state.publicData.cities||fallback.cities;return cities.find(city=>city.id===(state.location?.cityId||'city-lima'))||cities[0]}
+  function syncLocationLabels(){const city=currentCity();const name=TazmanyLocation.label(state.location?.districtCodes?.[0])||city?.name||'Lima';document.querySelectorAll('[data-selected-city]').forEach(node=>node.textContent=name);const desktop=document.getElementById('selectedCityLabel');if(desktop)desktop.textContent=name}
   function initDiscoveryExperience(){populateLocationDialog();syncLocationLabels();if(!state.location&&state.view==='home')setTimeout(()=>{if(document.querySelector('dialog[open]'))return;document.getElementById('locationDialog').showModal();if(navigator.permissions&&navigator.geolocation)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&document.getElementById('locationDialog').open)suggestNearestCity()}).catch(()=>{});},250);else if(state.view==='home')scheduleSubscriberDialog()}
   function openLocationDialog(){populateLocationDialog();document.getElementById('locationStatus').textContent='';document.getElementById('locationDialog').showModal()}
-  function populateLocationDialog(){const data=state.publicData||fallback;const country=document.getElementById('locationCountry');const countries=data.countries||[{code:'PE',name:'Perú'}];country.innerHTML=countries.map(item=>`<option value="${escapeHtml(item.code)}">${escapeHtml(item.name)}</option>`).join('');country.value=state.location&&state.location.countryCode||'PE';if(country.selectedIndex<0)country.selectedIndex=0;document.getElementById('preferredCityOptions').replaceChildren();populateLocationCities();syncCustomSelects()}
-  function populateLocationCities(){const data=state.publicData||fallback;const countryCode=document.getElementById('locationCountry').value||'PE';const cities=(data.cities||[]).filter(city=>(city.countryCode||'PE')===countryCode);const select=document.getElementById('locationCity');select.innerHTML=cities.map(city=>`<option value="${escapeHtml(city.id)}">${escapeHtml(city.name)}</option>`).join('');if(state.location&&cities.some(city=>city.id===state.location.cityId))select.value=state.location.cityId;syncCustomSelect(select);renderPreferredCityOptions()}
-  function renderPreferredCityOptions(reset=false){
-    const box=document.getElementById('preferredCityOptions');const country=document.getElementById('locationCountry').value;const primary=document.getElementById('locationCity').value;
-    const selected=new Set(reset||!box.querySelector('input')?(state.location?.cityIds||[]):Array.from(box.querySelectorAll('input:checked'),el=>el.value));
-    box.innerHTML=((state.publicData||fallback).cities||[]).filter(c=>c.countryCode===country&&c.id!==primary).map(c=>`<label class="preferred-city"><input type="checkbox" name="preferredCity" value="${escapeHtml(c.id)}" ${selected.has(c.id)?'checked':''}> <span>${escapeHtml(c.name)}</span></label>`).join('')||'<small>No hay más ciudades disponibles por ahora.</small>';
+  let locationPicker;
+  function populateLocationDialog(){locationPicker.reset(state.location)}
+  function suggestNearestCity(){locationPicker.detect()}
+  function persistLocation(value){
+    state.location=value;
+    try{localStorage.setItem('tazmany_sb_preview_location',JSON.stringify(value))}catch{}
+    syncLocationLabels();renderOffers();
   }
   async function syncAccountCities(){
     if(!state.auth||state.auth.customerAccess===false||state.auth.needsProfile||isStaticPreview())return;
-    try{const pref=await callServerStrict('apiGetCityPreferences',[sessionToken()]);const cities=state.publicData?.cities||fallback.cities;const city=cities.find(c=>c.id===pref.primaryCityId);if(city){state.location={countryCode:city.countryCode,cityId:city.id,cityIds:pref.cityIds};localStorage.setItem('tazmany_sb_preview_location',JSON.stringify(state.location));syncLocationLabels();renderOffers();}}catch(error){}
+    try{
+      const pref=await callServerStrict('apiGetCityPreferences',[sessionToken()]);
+      if(!pref.districtCodes?.length&&pref.primaryCityId===state.location?.cityId&&state.location?.districtCodes?.length)return;
+      persistLocation(TazmanyLocation.locationOf(TazmanyLocation.codesFor(pref)));
+    }catch{showToast('Mis ciudades','No se pudieron sincronizar las ubicaciones.')}
   }
   async function saveLocationSelection(event){
-    event.preventDefault();const form=event.currentTarget;const cityId=form.cityId.value;const countryCode=form.countryCode.value;if(!cityId||!countryCode)return;
-    const cityIds=[cityId,...Array.from(form.querySelectorAll('[name="preferredCity"]:checked'),el=>el.value)];if(cityIds.length>30){document.getElementById('locationStatus').textContent='Puedes elegir hasta 30 ciudades.';return;}
-    const button=form.querySelector('[type="submit"]');button.disabled=true;
-    try{if(state.auth&&!isStaticPreview())await callServerStrict('apiSaveCityPreferences',[sessionToken(),{primaryCityId:cityId,cityIds},newIdempotencyKey('city-preferences')]);state.location={countryCode,cityId,cityIds};localStorage.setItem('tazmany_sb_preview_location',JSON.stringify(state.location));document.getElementById('locationDialog').close();syncLocationLabels();renderOffers();showToast('Preferencias actualizadas','Priorizamos tus ciudades de interés.');scheduleSubscriberDialog();}
-    catch(error){document.getElementById('locationStatus').textContent=error.message||'No pudimos guardar las preferencias.';}finally{button.disabled=false;}
+    event.preventDefault();
+    const button=event.currentTarget.querySelector('[type="submit"]'),value=locationPicker.selection();
+    if(!value.cityId||value.districtCodes.length>30)return;
+    button.disabled=true;
+    try{
+      if(state.auth&&state.auth.customerAccess!==false&&!state.auth.needsProfile&&!isStaticPreview()){
+        await callServerStrict('apiSaveCityPreferences',[sessionToken(),{districtCodes:value.districtCodes}]);
+      }
+      persistLocation(value);
+      document.getElementById('locationDialog').close();
+      showToast('Preferencias actualizadas','Priorizamos tus ubicaciones de interés.');
+      scheduleSubscriberDialog();
+    }catch(error){document.getElementById('locationStatus').textContent=error.message||'No pudimos guardar las preferencias.'}
+    finally{button.disabled=false}
   }
-  function suggestNearestCity(){const status=document.getElementById('locationStatus');if(!navigator.geolocation){status.textContent='Tu navegador no permite sugerir una ubicación.';return}status.textContent='Buscando la ciudad más cercana…';navigator.geolocation.getCurrentPosition(position=>{const cities=(state.publicData&&state.publicData.cities||fallback.cities).filter(city=>city.latitude!==''&&city.latitude!=null&&city.longitude!==''&&city.longitude!=null&&Number.isFinite(Number(city.latitude))&&Number.isFinite(Number(city.longitude)));if(!cities.length){status.textContent='No hay coordenadas de ciudades configuradas.';return}const lat=position.coords.latitude,lng=position.coords.longitude;const nearest=cities.reduce((best,city)=>{const distance=Math.pow(lat-Number(city.latitude),2)+Math.pow(lng-Number(city.longitude),2);return !best||distance<best.distance?{city,distance}:best},null).city;document.getElementById('locationCountry').value=nearest.countryCode||'PE';populateLocationCities();document.getElementById('locationCity').value=nearest.id;syncCustomSelects();renderPreferredCityOptions();status.textContent=`Sugerencia: ${nearest.name}. Confirma para aplicarla.`},()=>{status.textContent='No pudimos obtener tu ubicación. Puedes elegir la ciudad manualmente.'},{timeout:8000,maximumAge:600000})}
   function scheduleSubscriberDialog(){return; /* marketing not migrated */if(localStorage.getItem('tazmany_sb_preview_marketing_subscribed'))return;const dismissed=Number(localStorage.getItem('tazmany_sb_preview_subscriber_dismissed_at')||0);if(Date.now()-dismissed<14*24*60*60*1000)return;setTimeout(()=>{const dialog=document.getElementById('subscriberDialog');if(!document.querySelector('dialog[open]'))dialog.showModal()},1200)}
   function rememberSubscriberDismissal(){localStorage.setItem('tazmany_sb_preview_subscriber_dismissed_at',String(Date.now()))}
   async function submitMarketingSubscription(event,source){event.preventDefault();const form=event.currentTarget;const email=form.querySelector('[type="email"]').value.trim();const consent=form.querySelector('[name="marketingConsent"]').checked;const city=currentCity();const status=form.querySelector('.form-status');const button=form.querySelector('[type="submit"]');button.disabled=true;status.textContent='Guardando tu preferencia…';status.classList.remove('error');try{if(isStaticPreview()){status.textContent='No pudimos conectar con el servicio.';status.classList.add('error');return}const payload={email,marketingConsent:consent,countryCode:city.countryCode||'PE',cityId:city.id,source,consentVersion:'marketing-2026-08-25'};await callServerStrict('apiSubscribeToOffers',[payload,newIdempotencyKey('marketing-subscribe')]);localStorage.setItem('tazmany_sb_preview_marketing_subscribed','1');status.textContent='Suscripción confirmada.';form.reset();showToast('Ya estás en la lista',`Te mostraremos novedades de ${city.name}.`);if(form.id==='subscriberForm')setTimeout(()=>document.getElementById('subscriberDialog').close(),700)}catch(error){status.textContent=error.message||'No pudimos guardar tu suscripción.';status.classList.add('error')}finally{button.disabled=false}}
@@ -1200,20 +1273,36 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     hydrateIcons(strip);box.scrollLeft=offset;
   }
   function renderOffers(){
-    if(!state.publicData)return;const grid=document.getElementById('offerGrid');grid.classList.toggle('expanded-offers',Boolean(state.allOffersLayout||state.categoryId||state.query||state.favoritesOnly));document.getElementById('allOffersLabel').textContent=state.allOffersLayout?'Ver en carrusel':'Ver todas';document.querySelectorAll('[data-show-favorites]').forEach(button=>button.setAttribute('aria-pressed',String(state.favoritesOnly)));if(hasRemoteApi()&&!state.backendAvailable&&!(state.publicData.offers||[]).length){grid.hidden=false;grid.innerHTML='<article class="service-unavailable"><span class="icon" data-icon="support"></span><h3>No pudimos cargar las ofertas</h3><p>El servicio está temporalmente no disponible. Inténtalo nuevamente en unos minutos.</p><button class="button button-primary" type="button" onclick="location.reload()">Volver a intentar</button></article>';document.getElementById('offersEmpty').hidden=true;hydrateIcons(grid);return}const query=normalize(state.query);const priority=[state.location?.cityId||'city-lima',...(state.location?.cityIds||[])];const rank=offer=>{const i=priority.indexOf(offer.cityId||'city-lima');return i<0?999:i};const offers=(state.publicData.offers||[]).filter(offer=>!offer.sandboxOnly||state.auth?.user?.roles?.includes('SUPERADMIN')).filter(offer=>(offer.countryCode||'PE')===(state.location?.countryCode||'PE')) .filter(offer=>(!state.favoritesOnly||state.favorites.has(offer.id))&&(!state.categoryId||offer.categoryId===state.categoryId)&&(!query||normalize(`${offer.title} ${offer.merchantName} ${offer.categoryName} ${offer.districtLabel} ${offer.cityName||''}`).includes(query))).sort((a,b)=>rank(a)-rank(b));grid.innerHTML='';grid.scrollLeft=0;
+    if(!state.publicData)return;const grid=document.getElementById('offerGrid');grid.classList.toggle('expanded-offers',Boolean(state.allOffersLayout||state.categoryId||state.query||state.favoritesOnly));document.getElementById('allOffersLabel').textContent=state.allOffersLayout?'Ver en carrusel':'Ver todas';document.querySelectorAll('[data-show-favorites]').forEach(button=>button.setAttribute('aria-pressed',String(state.favoritesOnly)));if(hasRemoteApi()&&!state.backendAvailable&&!(state.publicData.offers||[]).length){grid.hidden=false;grid.innerHTML='<article class="service-unavailable"><span class="icon" data-icon="support"></span><h3>No pudimos cargar las ofertas</h3><p>El servicio está temporalmente no disponible. Inténtalo nuevamente en unos minutos.</p><button class="button button-primary" type="button" onclick="location.reload()">Volver a intentar</button></article>';document.getElementById('offersEmpty').hidden=true;hydrateIcons(grid);return}const query=normalize(state.query);const priority=[state.location?.cityId||'city-lima',...(state.location?.cityIds||[])];const rank=offer=>{
+      const local=state.location?.districtCodes?.indexOf(offer.ubigeo)??-1;
+      const i=priority.indexOf(offer.cityId);
+      return local>=0?local:i<0?999:30+i
+    };const offers=(state.publicData.offers||[]).filter(offer=>!offer.sandboxOnly||state.auth?.user?.roles?.includes('SUPERADMIN')).filter(offer=>(offer.countryCode||'PE')===(state.location?.countryCode||'PE')) .filter(offer=>(!state.favoritesOnly||state.favorites.has(offer.id))&&(!state.categoryId||offer.categoryId===state.categoryId)&&(!query||normalize(`${offer.title} ${offer.merchantName} ${offer.categoryName} ${offer.districtLabel} ${offer.cityName||''}`).includes(query))).sort((a,b)=>rank(a)-rank(b));grid.innerHTML='';grid.scrollLeft=0;
     offers.forEach(offer=>grid.append(createOfferCard(offer)));document.getElementById('offersEmpty').hidden=offers.length>0;grid.hidden=offers.length===0;
     const summary=document.getElementById('filterSummary');summary.hidden=!state.query&&!state.categoryId&&!state.favoritesOnly;document.getElementById('filterSummaryText').textContent=`${offers.length} resultado${offers.length===1?'':'s'}${state.favoritesOnly?' en favoritos':''}${state.query?` para “${state.query}”`:''}`;
   }
   function createOfferCard(offer){
-    const card=document.getElementById('offerCardTemplate').content.firstElementChild.cloneNode(true);card.dataset.offerId=offer.id;const img=card.querySelector('.offer-image');img.src=offer.imageUrl;img.alt=offer.title;img.onerror=()=>img.hidden=true;card.querySelector('.discount-badge').textContent=`-${offer.discountPercent}%`;
+    const card=document.getElementById('offerCardTemplate').content.firstElementChild.cloneNode(true);card.dataset.offerId=offer.id;const img=card.querySelector('.offer-image');img.hidden=!offer.imageUrl;if(offer.imageUrl)img.src=offer.imageUrl;else img.removeAttribute('src');img.alt=offer.title;img.onerror=()=>img.hidden=true;
+    img.parentNode.querySelector('.image-fallback').textContent=offer.editorial?offer.cityName:'T';card.querySelector('.discount-badge').textContent=`-${offer.discountPercent}%`;
     const stock=card.querySelector('.stock-badge');if(offer.lowStock){stock.hidden=false;stock.textContent=`Solo ${offer.remainingStock} disponibles`}
     const category=state.publicData.categories.find(item=>item.id===offer.categoryId)||{};card.querySelector('.offer-category-icon').innerHTML=categoryIconMarkup(category.icon);card.querySelector('.offer-category-label').textContent=offer.categoryName;card.querySelector('.rating b').textContent=offer.rating.toFixed(1);card.querySelector('.rating small').textContent=`(${offer.reviewCount})`;card.querySelector('.offer-title').textContent=offer.title;card.querySelector('.offer-merchant').textContent=offer.merchantName;card.querySelector('.offer-location span:last-child').textContent=[offer.districtLabel,offer.cityName].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ');
     const publicCashback=Number(offer.publicCashbackPercent??offer.cashbackPercent??1);const clubCashback=Number(offer.clubCashbackPercent??3);card.querySelector('.offer-tags').innerHTML=(offer.tags||[]).slice(0,2).map(tag=>`<span class="offer-tag">${escapeHtml(tag)}</span>`).join('');card.querySelector('.normal-price').textContent=`Antes ${money(offer.normalPriceCents,offer.currency||'PEN')}`;card.querySelector('.offer-price').textContent=money(offer.publicPriceCents||offer.offerPriceCents,offer.currency||'PEN');card.querySelector('.club-price').textContent=money(offer.clubPriceCents||offer.offerPriceCents,offer.currency||'PEN');card.querySelector('.club-cashback-pill').textContent=`+${clubCashback}% cashback`;card.querySelector('.public-cashback-pill').textContent=`+${publicCashback}% cashback`;
+    if(offer.editorial){
+      card.classList.add('editorial');
+      card.querySelector('.public-price-label').textContent=offer.categoryId==='cat-food'?'Precio Tazmany':offer.tags[0];
+    }
     card.querySelectorAll('[data-offer-action]').forEach(button=>button.onclick=()=>openOffer(offer.id));const favorite=card.querySelector('.favorite-button');favorite.classList.toggle('active',state.favorites.has(offer.id));favorite.onclick=()=>{state.favorites.has(offer.id)?state.favorites.delete(offer.id):state.favorites.add(offer.id);favorite.classList.toggle('active');if(state.favoritesOnly)renderOffers();showToast(favorite.classList.contains('active')?'Guardada en favoritos':'Eliminada de favoritos',offer.title)};hydrateIcons(card);return card;
   }
   async function openOffer(id){
-    const base=state.publicData.offers.find(item=>item.id===id);const local=Object.assign({},base,{description:base.summary,includes:['Experiencia indicada en la oferta'],restrictions:['Consulta disponibilidad antes de asistir'],branches:[{name:base.districtLabel,address:'Dirección visible tras confirmar'}]});let offer;try{offer=await callServer('apiGetOfferDetails',[id],local)}catch(error){showToast('Oferta no disponible',error.message||'Actualiza el catálogo.');return}const dialog=document.getElementById('offerDialog');
-    setText('offerDialogTitle',offer.title);setText('dialogCategory',offer.categoryName);setText('dialogMerchant',`${offer.merchantName} · ${offer.districtLabel}`);setText('dialogRating',offer.reviewCount?`★ ${Number(offer.rating).toFixed(1)} · ${offer.reviewCount} reseñas verificadas`:'Sin reseñas todavía');setText('dialogDescription',offer.description||offer.summary);setText('dialogNormalPrice',money(offer.normalPriceCents,offer.currency||'PEN'));setText('dialogOfferPrice',money(offer.publicPriceCents||offer.offerPriceCents,offer.currency||'PEN'));setText('dialogClubPrice',money(offer.clubPriceCents||offer.offerPriceCents,offer.currency||'PEN'));setText('dialogPublicCashback',`+${Number(offer.publicCashbackPercent??offer.cashbackPercent??1)}% cashback`);setText('dialogClubCashback',`+${Number(offer.clubCashbackPercent??3)}% cashback`);setText('dialogDiscount',`Ahorras ${offer.discountPercent}%`);const img=document.getElementById('dialogImage');img.hidden=false;img.src=offer.imageUrl;img.alt=offer.title;img.onerror=()=>img.hidden=true;
+    const base=state.publicData.offers.find(item=>item.id===id);const local=Object.assign({},base,{description:base.summary,includes:['Experiencia indicada en la oferta'],restrictions:['Consulta disponibilidad antes de asistir'],branches:[{name:base.districtLabel,address:'Dirección visible tras confirmar'}]});let offer;try{offer=base.editorial?base:await callServer('apiGetOfferDetails',[id],local)}catch(error){showToast('Oferta no disponible',error.message||'Actualiza el catálogo.');return}const dialog=document.getElementById('offerDialog');
+    setText('offerDialogTitle',offer.title);setText('dialogCategory',offer.categoryName);setText('dialogMerchant',`${offer.merchantName} · ${offer.districtLabel}`);setText('dialogRating',offer.reviewCount?`★ ${Number(offer.rating).toFixed(1)} · ${offer.reviewCount} reseñas verificadas`:'Sin reseñas todavía');setText('dialogDescription',offer.description||offer.summary);setText('dialogNormalPrice',money(offer.normalPriceCents,offer.currency||'PEN'));setText('dialogOfferPrice',money(offer.publicPriceCents||offer.offerPriceCents,offer.currency||'PEN'));setText('dialogClubPrice',money(offer.clubPriceCents||offer.offerPriceCents,offer.currency||'PEN'));setText('dialogPublicCashback',`+${Number(offer.publicCashbackPercent??offer.cashbackPercent??1)}% cashback`);setText('dialogClubCashback',`+${Number(offer.clubCashbackPercent??3)}% cashback`);setText('dialogDiscount',`Ahorras ${offer.discountPercent}%`);const img=document.getElementById('dialogImage');img.hidden=false;img.hidden=!offer.imageUrl;if(offer.imageUrl)img.src=offer.imageUrl;else img.removeAttribute('src');img.alt=offer.title;img.onerror=()=>img.hidden=true;
+    img.parentNode.querySelector('.image-fallback').textContent=offer.editorial?offer.cityName:'T';
+    dialog.classList.toggle('editorial',!!offer.editorial);
+    if(offer.editorial){
+      setText('dialogMerchant',offer.merchantName+' · '+offer.cityName);
+      setText('dialogRating',offer.tags[0]);
+      setText('dialogPublicCashback','−10 %');
+    }
     document.getElementById('dialogIncludes').innerHTML=(offer.includes||[]).map(item=>`<li>${escapeHtml(item)}</li>`).join('');document.getElementById('dialogRestrictions').innerHTML=(offer.restrictions||[]).map(item=>`<li>${escapeHtml(item)}</li>`).join('');document.getElementById('dialogBranches').innerHTML=(offer.branches||[]).map(branch=>`<span class="branch-pill"><span class="icon icon-xs" data-icon="pin"></span>${escapeHtml(branch.name)} · ${escapeHtml(branch.address||'')}</span>`).join('');hydrateIcons(document.getElementById('dialogBranches'));renderOfferContact(offer.merchantContact);state.sandboxOffer=offer;state.sandboxRequest=null;const button=document.getElementById('buyOfferButton');button.disabled=true;button.textContent='Compras próximamente';document.getElementById('sandboxCheckoutFields').hidden=true;document.getElementById('checkoutNote').textContent=offer.sandboxOnly?'Oferta exclusiva de prueba. No usar dinero real.':'No se aceptan pagos reales.';dialog.showModal();if(offer.sandboxOnly&&state.auth?.user?.roles?.includes('SUPERADMIN')){try{const cfg=await callServerStrict('apiGetSandboxCheckoutConfig',[sessionToken()]);if(state.sandboxOffer?.id!==offer.id||!dialog.open)return;const readiness=await callServerStrict('apiGetSandboxReadiness',[sessionToken()]);if(!readiness.ready){document.getElementById('checkoutNote').textContent='Falta completar la configuración de Mercado Pago en Supabase.';return}if(cfg.sandboxEnabled){document.getElementById('sandboxCheckoutFields').hidden=false;document.getElementById('sandboxQuantity').value='1';button.disabled=false;button.textContent='Pagar con Mercado Pago (prueba)';updateSandboxTotal()}}catch(error){document.getElementById('checkoutNote').textContent=error.message||'Modo de pruebas no disponible.';}}
   }
   function commercialContactItems(contact){const c=contact||{},items=[];const phone=String(c.whatsapp||'');if(/^\+[1-9][0-9]{7,14}$/.test(phone))items.push({label:'WhatsApp',value:phone,href:'https://wa.me/'+phone.slice(1),external:true});else if(/^[+0-9 ()-]{7,30}$/.test(String(c.phone||'')))items.push({label:'Teléfono',value:c.phone,href:'tel:'+String(c.phone).replace(/[^+0-9]/g,'')});const email=String(c.email||'');if(/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)&&email.length<=254)items.push({label:'Correo',value:email,href:'mailto:'+encodeURIComponent(email)});const website=String(c.website||'');if(website){try{const url=new URL(website);if(url.protocol==='https:'&&!url.username&&!url.password&&url.hostname.includes('.'))items.push({label:'Página web',value:url.hostname,href:url.href,external:true})}catch{}}return items}

@@ -1,10 +1,20 @@
 # Tazmany Web App
 
-Marketplace peruano de ofertas y cupones digitales construido con GitHub, Google Apps Script, Google Sheets, Google Drive y HTML/CSS/JavaScript.
+Marketplace peruano de ofertas y cupones digitales. GitHub Pages publica la interfaz en tazmany.com. Supabase gestiona autenticación, PostgreSQL, documentos privados y funciones de pago de prueba.
 
-## Estado
+## Estado al 20 de diciembre de 2026
 
-Versión `0.4.0` — inicio controlado de la Fase 4. `tazmany.com` continúa como única interfaz pública; Cloudflare comunica GitHub Pages con Apps Script y Apps Script conserva los datos en Sheets. Las órdenes y reservas temporales de inventario ya tienen backend, mientras Mercado Pago permanece bloqueado hasta el siguiente incremento en sandbox.
+- **Ubicaciones y catálogo**. Perú activo con 1.893 distritos, 13 países en próxima apertura y 68 ofertas con 10 % de descuento sobre la tarifa base. [Flujos, procedencia y tarifario](docs/arquitectura/UBICACIONES_Y_CATALOGO_PE.md).
+- **S11**. Suscripciones, contratos y sesiones en Supabase. [Publicación y operaciones](docs/arquitectura/S11_PUBLICACION_Y_OPERACIONES.md).
+- **S10**. Pagos, canjes y liquidaciones solo en sandbox. [Alcance de las pruebas](docs/arquitectura/S10_CORTE_Y_LIQUIDACIONES_SANDBOX.md). Los cobros reales y Club siguen desactivados.
+
+## Desarrollo y publicación
+
+Usa Node.js 20 o posterior y ejecuta `npm run verify`. Las fuentes activas son `index.html`, su copia de retorno OAuth `supabase-preview.html`, `supabase-preview-adapter.js` y los recursos de `assets/`. La construcción genera `dist/preview` y `dist/github` sin sobrescribir la raíz. Los scripts en `src/` y `worker/` corresponden a la arquitectura anterior.
+
+## Historial anterior a la migración a Supabase
+
+Las instrucciones siguientes son históricas y no se deben usar para publicar la web actual.
 
 ### Fase 4.0 — órdenes y reservas sin cobro
 
