@@ -14,7 +14,7 @@
     <meta name="robots" content="noindex,nofollow">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <script src="assets/vendor/qrcode-generator-2.0.4.js"></script>
-    <script src="supabase-preview-adapter.js?v=s10-supabase-cutover"></script>
+    <script src="supabase-preview-adapter.js?v=s11-operations"></script>
     <style>
   :root{--logo-navy:#0A264E;--logo-coral:#FD653A;--navy:#000000;--navy-deep:#000000;--yellow:#DCFF27;--yellow-dark:#B9D900;--coral:var(--yellow);--coral-dark:var(--yellow-dark);--amber:#A8C600;--amber-text:#465400;--charcoal:#252525;--black:#111111;--cream:#F5FFD0;--warm-50:#FCFFF4;--warm-100:#EEFFAE;--navy-50:#F0F0F0;--white:#fff;--gray-50:#F5F5F5;--gray-100:#EEEEEE;--gray-200:#E3E3E3;--gray-400:#737373;--gray-600:#555555;--success:#178A55;--warning:#914900;--error:#C73939;--shadow-sm:0 4px 14px rgba(0,0,0,.08);--shadow-md:0 16px 40px rgba(0,0,0,.13);--shadow-lg:0 28px 70px rgba(0,0,0,.18);--radius-sm:12px;--radius-md:18px;--radius-lg:28px;--container:min(1180px,calc(100% - 40px));font-family:'Inter',system-ui,sans-serif;color:var(--black);background:var(--white);font-synthesis:none}
   *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--white);color:var(--black);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.container{width:var(--container);margin-inline:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.view[hidden]{display:none!important}
@@ -723,8 +723,8 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
 <dialog class="sessions-dialog" id="sessionsDialog" aria-labelledby="sessionsDialogTitle">
   <button class="dialog-close icon-button" type="button" aria-label="Cerrar" data-close-dialog><span class="icon" data-icon="close"></span></button>
   <span class="section-kicker">Seguridad</span>
-  <h2 id="sessionsDialogTitle">Tus sesiones activas</h2>
-  <p>Puedes cerrar el acceso de otro dispositivo sin afectar el actual.</p>
+  <h2 id="sessionsDialogTitle">Tus dispositivos</h2>
+  <p>Puedes cerrar otra sesión. El acceso ya emitido puede seguir vigente hasta que venza.</p>
   <div id="sessionsList" class="sessions-list"></div>
 </dialog>
 
@@ -819,9 +819,10 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
 <dialog class="workflow-dialog contract-dialog" id="contractDialog" aria-labelledby="contractDialogTitle">
   <button class="dialog-close icon-button" type="button" data-close-dialog aria-label="Cerrar"><span class="icon" data-icon="close"></span></button>
   <div class="phase3-heading"><span class="section-kicker">CONTRATO MARCO</span><h2 id="contractDialogTitle">Documento del comercio</h2><p>Revisa cuidadosamente el documento antes de registrar tu aceptación.</p></div>
-  <div id="contractState" class="contract-state"></div>
+  <div id="contractState" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55"></div>
+  <button type="button" id="printContract" class="button button-outline" hidden>Imprimir o guardar PDF</button>
   <div class="auth-status" id="contractStatus" hidden></div>
-  <div class="form-actions"><button class="button button-outline" type="button" id="generateContractButton">Generar contrato</button><button class="button button-primary" type="button" id="acceptContractButton">Leer y aceptar</button></div>
+  <div class="form-actions"><button class="button button-outline" type="button" id="generateContractButton">Generar contrato</button><button class="button button-primary" type="button" id="acceptContractButton" disabled>Aceptar documento</button></div>
 </dialog>
 
     <dialog class="discovery-dialog location-dialog" id="locationDialog" aria-labelledby="locationDialogTitle">
@@ -1259,7 +1260,9 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     const max=Math.max(1,...data.weeklySales);if(data.weeklyLabels)target.querySelectorAll('.chart-labels span').forEach((el,i)=>el.textContent=data.weeklyLabels[i]||'');target.querySelector('[data-sales-chart]').innerHTML=data.weeklySales.map(value=>`<span class="sales-bar-wrap"><i class="sales-bar" style="height:${Math.max(8,value/max*100)}%" data-value="${money(data.weeklySalesUnit==='CENTS'?value:value*1000)}"></i></span>`).join('');target.querySelector('[data-redemption-list]').innerHTML=data.recentRedemptions.map(item=>`<article class="redemption-row"><span><i class="icon" data-icon="verified"></i></span><div><strong>${escapeHtml(item.offer)}</strong><p>${escapeHtml(item.code)} · ${escapeHtml(item.branch)}</p></div><small>${escapeHtml(item.time)}</small></article>`).join('');
     target.querySelector('[data-campaign-table]').innerHTML=data.campaigns.map(campaign=>`<tr><td><div class="campaign-name"><img src="${escapeHtml(campaign.imageUrl)}" alt=""><strong>${escapeHtml(campaign.title)}</strong></div></td><td><span class="status-pill ${normalize(campaign.status).replace(/\s+/g,'-')}">${escapeHtml(campaign.status)}</span></td><td>${campaign.sold}</td><td>${campaign.sold}/${campaign.inventory}<div class="stock-progress"><i style="width:${Math.min(100,campaign.sold/campaign.inventory*100)}%"></i></div></td><td><strong>${money(campaign.revenueCents)}</strong></td><td><div class="campaign-actions">${['BORRADOR','CAMBIOS_SOLICITADOS','RECHAZADA'].includes(campaign.status)?`<button class="button button-small button-outline" type="button" data-edit-campaign="${escapeHtml(campaign.id)}" data-campaign-status="${escapeHtml(campaign.status)}">Editar</button>`:''}${['ACTIVA','PROGRAMADA'].includes(campaign.status)?`<button class="button button-small button-outline" type="button" data-campaign-action="PAUSE" data-campaign-id="${escapeHtml(campaign.id)}">Pausar</button>`:''}${campaign.status==='PAUSADA'&&campaign.pauseSource==='MERCHANT'?`<button class="button button-small button-outline" type="button" data-campaign-action="RESUME" data-campaign-id="${escapeHtml(campaign.id)}">Activar</button>`:''}${['BORRADOR','RECHAZADA','CAMBIOS_SOLICITADOS','ACTIVA','PROGRAMADA','PAUSADA','AGOTADA','FINALIZADA'].includes(campaign.status)?`<button class="button button-small button-outline" type="button" data-campaign-action="ARCHIVE" data-campaign-id="${escapeHtml(campaign.id)}">Archivar</button>`:''}</div></td></tr>`).join('');hydrateIcons(target);
     target.querySelector('#scanCouponButton').textContent='Canjear cupón de prueba';target.querySelector('#scanCouponButton').disabled=!approved;target.querySelector('#scanCouponButton').onclick=()=>openTestRedeem();renderTestMerchant(target);renderTestSettlementPanel(target,true);
-    target.querySelector('#newCampaignButton').onclick=()=>openCampaignDialog();target.querySelector('#merchantContractButton').disabled=true;
+    target.querySelector('#newCampaignButton').onclick=()=>openCampaignDialog();const contractButton=target.querySelector('#merchantContractButton');
+    contractButton.disabled=!approved;
+    contractButton.onclick=openContractDialog;
     target.querySelector('#merchantProfileButton').onclick=()=>renderMerchantOnboarding(state.merchantWorkspace,!observed);if(observed)target.querySelector('#merchantProfileButton').textContent='Corregir expediente';
     target.querySelectorAll('[data-campaign-action]').forEach(button=>button.onclick=async()=>{if(button.dataset.campaignAction==='ARCHIVE'&&!confirm('¿Archivar la oferta? Se conservarán las ventas y los cupones existentes.'))return;button.disabled=true;try{await callServerStrict('apiSetMerchantCampaignState',[sessionToken(),button.dataset.campaignId,button.dataset.campaignAction,newIdempotencyKey('campaign-state')]);state.merchantLoaded=false;await loadMerchant();await loadPublicData({silent:true});showToast('Oferta actualizada','Los cambios se guardaron correctamente.')}catch(error){showToast('No se pudo actualizar',error.message||'Intenta de nuevo.')}finally{button.disabled=false}});
     target.querySelectorAll('[data-edit-campaign]').forEach(button=>button.onclick=()=>{if(['BORRADOR','CAMBIOS_SOLICITADOS','RECHAZADA'].includes(button.dataset.campaignStatus))openCampaignDialog(button.dataset.editCampaign);else showToast('Versión protegida','Una campaña publicada no se modifica silenciosamente.');});
@@ -1319,10 +1322,51 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     event&&event.preventDefault();const form=document.getElementById('campaignForm');if(!form.reportValidity())return;setFormBusy(form,true);setStatus('campaignStatus',submitAfter?'Guardando y enviando…':'Guardando borrador…',false);
     try{if(isStaticPreview()){document.getElementById('campaignDialog').close();showToast('Disponible próximamente','La gestión de campañas todavía no está disponible.');return}const result=await callServerStrict('apiSaveCampaignDraft',[sessionToken(),campaignPayloadFromForm(form),newIdempotencyKey('campaign-save')]);form.dataset.campaignId=result.id;if(submitAfter)await callServerStrict('apiSubmitCampaign',[sessionToken(),result.id,newIdempotencyKey('campaign-submit')]);document.getElementById('campaignDialog').close();state.merchantLoaded=false;state.merchantWorkspace=null;showToast(submitAfter?'Campaña enviada':'Borrador guardado',submitAfter?'Tazmany ya puede revisarla.':'Puedes seguir editándola.');await loadMerchant()}catch(error){setStatus('campaignStatus',error.message||'No pudimos guardar la campaña.',true)}finally{setFormBusy(form,false)}
   }
-  function openContractDialog(){renderContractState();setStatus('contractStatus','',false);document.getElementById('contractDialog').showModal()}
-  function renderContractState(){const contracts=state.merchantWorkspace&&state.merchantWorkspace.contracts||[];const contract=contracts[0];const box=document.getElementById('contractState');box.innerHTML=contract?`<strong>Contrato ${escapeHtml(contract.version)}</strong><p>Estado: ${escapeHtml(contract.status)}${contract.accepted?' · aceptado':''}</p>`:'<strong>Aún no hay contrato emitido</strong><p>El comercio debe estar aprobado para generar el PDF.</p>';document.getElementById('acceptContractButton').disabled=!contract||contract.accepted}
-  async function generateContract(){setStatus('contractStatus','Generando documento privado…',false);try{if(isStaticPreview()){showToast('Disponible próximamente','La generación de contratos todavía no está disponible.');return}await callServerStrict('apiGenerateMerchantFrameworkContract',[sessionToken(),newIdempotencyKey('contract-generate')]);state.merchantWorkspace=await callServerStrict('apiGetMerchantWorkspace',[sessionToken()]);renderContractState();showToast('Contrato generado','Revisa el documento antes de aceptarlo.')}catch(error){setStatus('contractStatus',error.message||'No pudimos generar el contrato.',true)}}
-  async function acceptContract(){const contract=(state.merchantWorkspace&&state.merchantWorkspace.contracts||[])[0];if(!contract)return;const accepted=window.confirm('Confirmo que leí el contrato y deseo registrar mi aceptación.');if(!accepted)return;setStatus('contractStatus','Registrando aceptación…',false);try{if(isStaticPreview()){showToast('Disponible próximamente','La aceptación de contratos todavía no está disponible.');return}await callServerStrict('apiAcceptMerchantContract',[sessionToken(),contract.id,{accepted:true,deviceLabel:deviceLabel(),userAgent:navigator.userAgent},newIdempotencyKey('contract-accept')]);state.merchantWorkspace=await callServerStrict('apiGetMerchantWorkspace',[sessionToken()]);renderContractState();showToast('Aceptación registrada','El documento quedó aceptado correctamente.')}catch(error){setStatus('contractStatus',error.message||'No pudimos registrar la aceptación.',true)}}
+  let currentContract=null;
+  function openContractDialog(){
+    if(!merchantApproved())return;
+    currentContract=null;
+    document.getElementById('contractDialog').showModal();
+    contractOperation('apiReadMerchantContract');
+  }
+  function generateContract(){return contractOperation('apiGenerateMerchantFrameworkContract')}
+  function acceptContract(){
+    if(!currentContract||currentContract.accepted||!window.confirm('He leído esta versión del contrato marco y confirmo mi aceptación.'))return;
+    return contractOperation('apiAcceptMerchantContract',{
+      contractId:currentContract.id,hash:currentContract.hash,accepted:true,deviceLabel:deviceLabel()
+    });
+  }
+  async function contractOperation(name,evidence={}){
+    const merchantId=state.merchantWorkspace.merchant.id;
+    const box=document.getElementById('contractState');
+    const generate=document.getElementById('generateContractButton');
+    const accept=document.getElementById('acceptContractButton');
+    const print=document.getElementById('printContract');
+    generate.disabled=accept.disabled=print.hidden=true;
+    box.textContent='';
+    setStatus('contractStatus','Consultando el documento…',false);
+    try{
+      const c=await callServerStrict(name,[sessionToken(),{merchantId,...evidence}]);
+      if(state.merchantWorkspace?.merchant?.id!==merchantId)return;
+      currentContract=c;
+      box.textContent=c?c.document+'\n\nHuella SHA-256: '+c.hash+
+        (c.accepted?'\nAceptado el '+date(c.acceptedAt):'\nPendiente de aceptación'):'Aún no hay contrato emitido.';
+      generate.disabled=!!c;
+      accept.disabled=!c||c.accepted;
+      print.hidden=!c;
+      print.onclick=()=>{
+        const page=window.open('','_blank');
+        if(!page){showToast('Impresión','Permite las ventanas emergentes para imprimir.');return}
+        page.opener=null;
+        page.document.title='Contrato marco Tazmany';
+        page.document.body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.5 sans-serif;margin:15mm';
+        page.document.body.textContent=box.textContent;
+        page.onafterprint=()=>page.close();
+        page.print();
+      };
+      setStatus('contractStatus','',false);
+    }catch(error){setStatus('contractStatus',error.message||'Vuelve a abrir el contrato.',true)}
+  }
   async function loadAdmin(){
     const target=document.getElementById('adminView');if(state.adminLoaded)return;target.innerHTML='<div class="loading-panel"><div><div class="loading-spinner"></div>Cargando moderación…</div></div>';try{const data=isStaticPreview()?fallback.admin:await callServerStrict('apiGetAdminModerationDashboard',[sessionToken()]);renderAdmin(data);state.adminLoaded=true}catch(error){handleProtectedError(error,target)}
   }
@@ -1342,7 +1386,7 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
   async function acceptAuth(auth){stopMerchantVerification();state.auth=auth;localStorage.setItem('tazmany_sb_preview_session_token',auth.sessionToken);state.customerLoaded=false;state.customerData=null;state.customerPromise=null;state.merchantLoaded=false;state.adminLoaded=false;state.merchantWorkspace=null;updateAuthUi();document.getElementById('authDialog').close();showToast('Sesión iniciada',`Hola, ${auth.user.displayName||'bienvenido a Tazmany'}.`);const pending=state.merchantConfirmForm;const portal=state.authTarget||state.view;state.merchantConfirmForm=null;state.pendingMerchant=false;if(pending&&pending.isConnected){if(auth.user.email.toLowerCase()!==chosenMerchantEmail(pending)){merchantStatus('Ingresa con el correo del administrador designado.',true);return}sessionStorage.removeItem('tazmany_merchant_resume');pending.elements.acceptMerchantAccess.checked=false;pending._wizard?.show(2);merchantStatus('Correo verificado. El administrador designado debe aceptar los términos y pulsar Continuar para guardar el expediente.');return}await loadPublicData({silent:true});navigate(portal==='merchant'||portal==='admin'?portal:portal==='customer'?'customer':'home',false);if(portal!=='merchant'&&portal!=='admin'&&auth.customerAccess!==false){if(auth.needsProfile)setTimeout(openProfileDialog,180);else prefetchCustomerDashboard().catch(()=>{});syncAccountCities()}}
   function updateAuthUi(){
     const user=state.auth&&state.auth.user;const label=document.getElementById('profileLabel');const note=document.getElementById('authStateLabel');const avatar=document.getElementById('headerAvatar');
-    if(user){label.textContent=(user.displayName||user.email).split(' ')[0];note.textContent='Sesión protegida';avatar.textContent=(user.displayName||user.email).split(/\s|@/).map(x=>x[0]).slice(0,2).join('').toUpperCase();document.getElementById('loginMenuButton').hidden=true;document.getElementById('logoutMenuButton').hidden=false;document.getElementById('sessionsMenuButton').hidden=true}
+    if(user){label.textContent=(user.displayName||user.email).split(' ')[0];note.textContent='Sesión protegida';avatar.textContent=(user.displayName||user.email).split(/\s|@/).map(x=>x[0]).slice(0,2).join('').toUpperCase();document.getElementById('loginMenuButton').hidden=true;document.getElementById('logoutMenuButton').hidden=false;document.getElementById('sessionsMenuButton').hidden=false}
     else{label.textContent='Ingresar';note.textContent='Tu cuenta';avatar.textContent='T';document.getElementById('loginMenuButton').hidden=false;document.getElementById('logoutMenuButton').hidden=true;document.getElementById('sessionsMenuButton').hidden=true}
     document.getElementById('adminMenuButton').hidden=true;renderPortalMenu();
   }
@@ -1388,7 +1432,12 @@ body[data-portal="merchant"] .top-search,body[data-portal="merchant"] .desktop-l
     try{await callServerStrict('apiSaveCustomerProfile',[sessionToken(),payload,newIdempotencyKey('profile-save')]);state.auth.needsProfile=false;state.auth.user.displayName=`${payload.firstName} ${payload.lastName}`;state.customerData=null;state.customerPromise=null;await syncAccountCities();updateAuthUi();document.getElementById('profileDialog').close();prefetchCustomerDashboard().catch(()=>{});showToast('Perfil actualizado','Tu información y aceptaciones quedaron registradas.')}catch(error){setStatus('profileStatus',error.message||'No pudimos guardar tu perfil.',true)}finally{hideActivity();setFormBusy(form,false)}
   }
   async function openSessionsDialog(){
-    closeProfileMenu();const list=document.getElementById('sessionsList');list.innerHTML='<div class="loading-spinner"></div>';document.getElementById('sessionsDialog').showModal();try{const sessions=await callServerStrict('apiListSessions',[sessionToken()]);list.innerHTML=sessions.map(item=>`<article class="session-row"><span><i class="icon" data-icon="shield"></i></span><div><strong>${escapeHtml(item.deviceLabel)}</strong><small>Vence ${date(item.expiresAt)}</small></div>${item.current?'<b class="session-current">Actual</b>':`<button type="button" data-revoke-session="${escapeHtml(item.id)}">Cerrar</button>`}</article>`).join('');hydrateIcons(list);list.querySelectorAll('[data-revoke-session]').forEach(button=>button.onclick=async()=>{await callServerStrict('apiRevokeSession',[sessionToken(),button.dataset.revokeSession]);button.closest('.session-row').remove();showToast('Sesión cerrada','El otro dispositivo perdió el acceso.')})}catch(error){list.innerHTML=`<div class="auth-status error">${escapeHtml(error.message||'No pudimos cargar tus sesiones.')}</div>`}
+    closeProfileMenu();const list=document.getElementById('sessionsList');list.innerHTML='<div class="loading-spinner"></div>';document.getElementById('sessionsDialog').showModal();try{const sessions=await callServerStrict('apiListSessions',[sessionToken()]);list.innerHTML=sessions.map(item=>`<article class="session-row"><span><i class="icon" data-icon="shield"></i></span><div><strong>${escapeHtml(item.deviceLabel)}</strong><small>Inicio ${date(item.createdAt)}${item.expiresAt?' · Vence '+date(item.expiresAt):''}</small></div>${item.current?'<b class="session-current">Actual</b>':`<button type="button" data-revoke-session="${escapeHtml(item.id)}">Cerrar</button>`}</article>`).join('');hydrateIcons(list);list.querySelectorAll('[data-revoke-session]').forEach(button=>button.onclick=async()=>{
+      if(!window.confirm('¿Cerrar esta otra sesión?'))return;
+      button.disabled=true;
+      try{await callServerStrict('apiRevokeSession',[sessionToken(),button.dataset.revokeSession]);button.closest('.session-row').remove();showToast('Sesión cerrada','La sesión ya no podrá renovarse.')}
+      catch(error){button.disabled=false;showToast('No se cerró la sesión',error.message)}
+    })}catch(error){list.innerHTML=`<div class="auth-status error">${escapeHtml(error.message||'No pudimos cargar tus sesiones.')}</div>`}
   }
   function handleProtectedError(error,target){target.innerHTML=`<div class="dashboard-placeholder"><span class="brand-mark"><span>T</span></span><h1>Acceso protegido</h1><p>${escapeHtml(error.message||'Inicia sesión para continuar.')}</p><button class="button button-primary" type="button" id="protectedLoginButton">Ingresar</button></div>`;target.querySelector('#protectedLoginButton').onclick=openAuthDialog}
   function showToast(title,message){const toast=make('div','toast',`<strong>${escapeHtml(title)}</strong><span>${escapeHtml(message)}</span>`);document.getElementById('toastRegion').append(toast);setTimeout(()=>toast.remove(),3500)}

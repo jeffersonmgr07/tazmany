@@ -2,14 +2,14 @@
   "name": "tazmany-webapp",
   "version": "0.4.0",
   "private": true,
-  "description": "Marketplace peruano de ofertas y cupones digitales sobre Google Apps Script.",
+  "description": "Marketplace peruano de ofertas y cupones digitales sobre Supabase.",
   "type": "module",
   "scripts": {
     "build:preview": "TAZMANY_BUILD_TARGET=preview node tools/build-preview.mjs",
     "build:github": "TAZMANY_BUILD_TARGET=github node tools/build-preview.mjs",
-    "lint": "node tools/validate-project.mjs",
+    "lint": "node tools/validate-project.mjs && node tools/validate-legacy.mjs",
     "test": "node --test tests/unit/*.test.mjs",
-    "verify": "npm run build:preview && npm run lint && npm test"
+    "verify": "npm run lint && npm run build:preview && npm run build:github && npm test"
   },
   "engines": { "node": ">=20" }
 }
