@@ -4,6 +4,11 @@
 if(!window.supabase){window.TazmanySupabase={unavailable:true};return;}
 const client=window.supabase.createClient('https://uwxaqhvnqhiaaeujkgqm.supabase.co',"sb_publishable_kyKRkofTw7vYiZPoAju-Mw_966f58A_",{auth:{storageKey:'tazmany-supabase-preview-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
 const errors={
+WEEK_STILL_OPEN:'Espera al próximo lunes en Lima para revisar esta semana.',
+INVALID_CASHBACK:'El saldo cambió. Vuelve a abrir la oferta.',
+REFUND_UNAVAILABLE:'Solo se reembolsan unidades sin canjear. Con cashback se requiere devolución total.',
+CREDIT_IN_USE:'Primero resuelve la compra que utilizó este saldo.',
+BRANCH_REQUIRED:'Falta vincular una sucursal activa.',
 INVALID_SUBSCRIPTION:'Revisa el correo, la ciudad y la autorización para recibir ofertas.',
 INVALID_CONTRACT:'Vuelve a abrir el documento y confirma la versión vigente.',
 INVALID_SESSION:'La sesión ya no está disponible.',
@@ -35,6 +40,8 @@ case 'apiAcceptMerchantContract': {
 case 'apiGetSandboxCheckoutConfig':return checked(await client.rpc('tazmany_checkout_test',{action:'config',payload:{}}));
 case 'apiGetSandboxOrder':return checked(await client.rpc('tazmany_checkout_test',{action:'status',payload:{id:args[1]}}));
 case 'apiGetSandboxReadiness':return call('apiCreateSandboxCheckout',[null,{action:'readiness'}]);
+case 'apiTestWallet':return checked(await client.rpc('tazmany_checkout_test',{action:args[1],payload:args[2]||{}}));
+case 'apiTestFinance':return checked(await client.rpc('tazmany_test_finance',{action:args[1],payload:args[2]||{}}));
 case 'apiTestSettlement':return checked(await client.rpc('tazmany_test_settlement_ops',{action:args[1],payload:args[2]||{}}));
 case 'apiCreateSandboxCheckout':{const s=checked(await client.auth.getSession());if(!s.session)fail({message:'AUTH_REQUIRED'});const r=await fetch('https://uwxaqhvnqhiaaeujkgqm.supabase.co/functions/v1/tazmany-mp-test-checkout',{method:'POST',headers:{Authorization:'Bearer '+s.session.access_token,apikey:"sb_publishable_kyKRkofTw7vYiZPoAju-Mw_966f58A_",'Content-Type':'application/json'},body:JSON.stringify(args[1])});const v=await r.json();if(!r.ok)fail({message:v.error||'CHECKOUT_FAILED'});return v;}
 case 'apiGetPublicBootstrap':{const d=checked(await client.rpc('tazmany_s12_catalog'));return {...d,offers:(d.offers||[]).map(o=>({...o,categoryName:d.categories.find(c=>c.id===o.categoryId)?.name||'',districtLabel:'',normalPriceCents:o.regularPriceMinor,offerPriceCents:o.publicPriceMinor,publicPriceCents:o.publicPriceMinor,clubPriceCents:o.clubPriceMinor,discountPercent:Math.round(100*(1-o.publicPriceMinor/o.regularPriceMinor)),rating:0,reviewCount:0,tags:o.tags||[],lowStock:!o.editorial&&o.remainingStock<=10,publicCashbackPercent:1,clubCashbackPercent:3})),featuredMerchants:[],config:{features:{merchantAcquisitionPublic:true,checkoutEnabled:false,clubBillingEnabled:false},commerce:{orderReservationsEnabled:false,paymentsEnabled:false},auth:{googleEnabled:true,otpEnabled:true,termsVersion:'2026-08-27',privacyVersion:'2026-08-27'}}};}
